@@ -802,6 +802,9 @@ cargo-deps-vendor-staging
 cargo-nextest-0.9.149
 cargo-nextest-0.9.149-vendor
 cargo-nextest-0.9.149-vendor-staging
+cargo-nextest-0.9.151
+cargo-nextest-0.9.151-vendor
+cargo-nextest-0.9.151-vendor-staging
 cargo-package-adler2-2.0.1
 cargo-package-aead-0.6.0-rc.10
 cargo-package-aes-0.8.4
@@ -1910,16 +1913,19 @@ clang-20.1.8
 clang-21.1.8
 clang-22.1.8
 clang-23.1.3
+clang-23.1.5
 clang-src-20.1.8
 clang-src-21.1.8
 clang-src-22.1.8
 clang-src-23.1.3
+clang-src-23.1.5
 clang-sys-1.8.1
 clang-tools-23.1.3
 clang-wrapper-20.1.8
 clang-wrapper-21.1.8
 clang-wrapper-22.1.8
 clang-wrapper-23.1.3
+clang-wrapper-23.1.5
 clap-4.5.13
 clap-4.5.21
 clap-4.5.58
@@ -1958,7 +1964,9 @@ clucene-core-2.3.3.4
 cmake-0.1.58
 cmake-4.4.4
 cmake-4.4.4_fish-completions
+cmake-4.5.0
 cmake-minimal-4.4.4
+cmake-minimal-4.5.0
 cmark-0.31.2
 cmdargs-0.10.22
 cmocka-2.0.2
@@ -2014,10 +2022,12 @@ compiler-rt-libc-20.1.8
 compiler-rt-libc-21.1.8
 compiler-rt-libc-22.1.8
 compiler-rt-libc-23.1.3
+compiler-rt-libc-23.1.5
 compiler-rt-src-20.1.8
 compiler-rt-src-21.1.8
 compiler-rt-src-22.1.8
 compiler-rt-src-23.1.3
+compiler-rt-src-23.1.5
 compiler-rt-static-wasm32-unknown-wasip1-21.1.8
 concurrent-output-1.10.21
 concurrent-queue-2.5.0
@@ -2160,6 +2170,7 @@ dart-install-hook
 dart-sass-1.107.1
 dart-source-deps-3.13.0
 dash-0.5.13.5
+dash-0.5.13.6
 data-default-0.8.0.2
 data-default-class-0.2.0.0
 data-encoding-2.9.0
@@ -2495,6 +2506,7 @@ exempi-2.6.6
 exfat-1.4.0
 exiv2-0.28.9
 expand-response-params
+expat-2.10.0
 expat-2.9.0
 expect-5.45.4
 exporters.md
@@ -2803,6 +2815,7 @@ git-credentials
 git-lfs-3.8.1
 git-lfs-3.8.1-go-modules
 git-minimal-2.56.0
+git-minimal-2.56.1
 git.yazi-0-unstable-2026-09-18
 gitSetupHook
 githash-0.1.7.0
@@ -3307,7 +3320,7 @@ initrd-bin-env
 initrd-fstab
 initrd-group
 initrd-hostname
-initrd-linux-7.3.4
+initrd-linux-7.3.6
 initrd-passwd
 initrd-release
 initrd-shadow
@@ -3621,6 +3634,7 @@ kpsewhich
 kpty-6.31.0
 kquickcharts-6.31.0
 krb5-1.22.2
+krb5-1.22.3
 krew-0.5.0
 krew-0.5.0-go-modules
 krunner-6.31.0
@@ -4102,9 +4116,9 @@ link
 link-cplusplus-1.0.12
 linked-hash-map-0.5.6
 linked_hash_set-0.1.6
-linux-7.3.4
-linux-7.3.4-modules
-linux-7.3.4-modules-shrunk
+linux-7.3.6
+linux-7.3.6-modules
+linux-7.3.6-modules-shrunk
 linux-cachyos-config
 linux-firmware-20261019
 linux-firmware-20261019-zstd
@@ -4143,10 +4157,12 @@ lld-src-21.1.8
 lld-src-22.1.8
 lld-src-23.1.3
 llhttp-9.4.3
+llhttp-9.4.4
 llvm-20.1.8
 llvm-21.1.8
 llvm-22.1.8
 llvm-23.1.3
+llvm-23.1.5
 llvm-binutils-21.1.8
 llvm-binutils-23.1.3
 llvm-binutils-wrapper-21.1.8
@@ -4155,14 +4171,17 @@ llvm-src-20.1.8
 llvm-src-21.1.8
 llvm-src-22.1.8
 llvm-src-23.1.3
+llvm-src-23.1.5
 llvm-tblgen-20.1.8
 llvm-tblgen-21.1.8
 llvm-tblgen-22.1.8
 llvm-tblgen-23.1.3
+llvm-tblgen-23.1.5
 llvm-tblgen-src-20.1.8
 llvm-tblgen-src-21.1.8
 llvm-tblgen-src-22.1.8
 llvm-tblgen-src-23.1.3
+llvm-tblgen-src-23.1.5
 llvmCcAndBintools
 llvmpipe-hook
 lm-sensors-3.6.2
@@ -4543,6 +4562,7 @@ nextcloud.md
 nftables-1.1.7
 nghttp2-1.70.0
 nghttp3-1.18.0
+nghttp3-1.19.0
 ngtcp2-1.23.0
 ngtcp2-1.26.0
 nikto-2.6.1
@@ -5437,7 +5457,7 @@ protobuf-java-3.19.6.jar
 protobuf-java-3.19.6.pom
 protobuf-parent-3.19.6.pom
 protoc-gen-dart-25.1.0
-proton-cachyos
+proton-cachyos-11.0.20261015
 proton-ge-bin-GE-Proton11-12
 protontricks-1.15.0
 protontricks-1.15.0_fish-completions
@@ -5548,6 +5568,7 @@ pub-webkit_inspection_protocol-1.2.1
 pub-xml-7.1.0
 pub-yaml-3.1.4
 publicsuffix-list-0-unstable-2026-09-02
+publicsuffix-list-0-unstable-2026-10-22
 pugixml-1.16
 pulldown-cmark-0.13.4
 pulldown-cmark-escape-0.11.0
@@ -6188,6 +6209,7 @@ python3.14-curio-1.6-unstable-2024-04-11
 python3.14-curl-cffi-0.16.3
 python3.14-cycler-0.12.1
 python3.14-cython-3.3.0
+python3.14-cython-3.3.1
 python3.14-cython-test-exception-raiser-1.0.2
 python3.14-dask-2026.8.0
 python3.14-dataclasses-json-0.6.7
@@ -6242,6 +6264,7 @@ python3.14-filelock-4.2.4
 python3.14-filetype-1.2.0
 python3.14-fixtures-4.3.2
 python3.14-flake8-7.4.1
+python3.14-flake8-7.5.0
 python3.14-flaky-3.8.1
 python3.14-flasgger-0.9.7.1
 python3.14-flask-3.1.3
@@ -6283,6 +6306,7 @@ python3.14-hatch-regex-commit-0.0.4
 python3.14-hatch-requirements-txt-0.4.1
 python3.14-hatch-vcs-0.5.0
 python3.14-hatchling-1.32.0
+python3.14-hatchling-1.33.0
 python3.14-hid-parser-0.1.0
 python3.14-hpack-4.2.0
 python3.14-html5lib-1.1-unstable-2024-02-21
@@ -6482,6 +6506,7 @@ python3.14-pyclipper-1.4.0
 python3.14-pycodestyle-2.15.0
 python3.14-pycountry-26.2.16
 python3.14-pycparser-3.00
+python3.14-pycparser-3.12
 python3.14-pycrypto-3.23.0
 python3.14-pycryptodome-3.23.0
 python3.14-pycryptodome-test-vectors-1.0.14
@@ -6497,6 +6522,7 @@ python3.14-pydocstyle-6.3.0
 python3.14-pyelftools-0.32
 python3.14-pyfakefs-6.2.0
 python3.14-pyflakes-4.0.3
+python3.14-pyflakes-4.1.0
 python3.14-pygit2-1.20.1
 python3.14-pygments-2.21.0
 python3.14-pygobject-3.58.0
@@ -6543,6 +6569,7 @@ python3.14-pytest-9.1.1
 python3.14-pytest-archon-0.0.7
 python3.14-pytest-asyncio-0.26.0
 python3.14-pytest-asyncio-1.4.1
+python3.14-pytest-asyncio-1.4.1.post1
 python3.14-pytest-codspeed-5.0.3
 python3.14-pytest-cov-stub-1.0.0
 python3.14-pytest-datadir-1.8.0
@@ -7030,6 +7057,7 @@ rpmextract-6.1.0
 rspolib-0.1.2
 rsync-3.5.0
 rsync-3.5.0_fish-completions
+rsync-3.5.2
 rt5677-firmware-4.16-10
 rt5677-firmware-4.16-10-zstd
 rtkit-0.14
@@ -7600,6 +7628,7 @@ swappy-1.8.0
 swappy-1.8.0_fish-completions
 swash-0.2.10
 swig-4.4.1
+swig-4.5.1
 switch-inhibitors
 switch-to-configuration-0.1.0
 switch-to-configuration-ng
@@ -8148,7 +8177,7 @@ vlc-3.0.24
 vmware-bootstrap
 vmware-config
 vmware-modconfig
-vmware-modules-workstation-25h2-20251015-7.3.4
+vmware-modules-workstation-25h2-20251015-7.3.6
 vmware-unpack-env-25H2u1
 vmware-unpack-env-25H2u1-bwrap
 vmware-unpack-env-25H2u1-fhsenv-profile
@@ -8493,6 +8522,7 @@ xwininfo-1.1.6
 xxd
 xxd-tinyxxd-1.3.17
 xxhash-0.8.3
+xxhash-0.8.4
 xz-1.9.jar
 xz-1.9.pom
 xz-5.8.3
@@ -8575,6 +8605,7 @@ zizmor-1.32.0-vendor-staging
 zizmor-1.32.0_fish-completions
 zlib-0.7.1.1
 zlib-1.3.2
+zlib-1.4
 zlib-ng-2.3.3
 zlib-rs-0.5.2
 zlib.gn

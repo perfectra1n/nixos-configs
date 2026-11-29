@@ -158,7 +158,7 @@ NLog.5.5.0.nupkg
 NLog.5.5.1.nupkg
 NLog.Extensions.Logging-5.5.0
 NLog.Extensions.Logging.5.5.0.nupkg
-NVIDIA-Linux-x86_64-615.78.08.run
+NVIDIA-Linux-x86_64-620.73.04.run
 Newtonsoft.Json-13.0.4
 Newtonsoft.Json.13.0.4.nupkg
 OneTuple-0.4.2.1
@@ -447,6 +447,7 @@ async-signal-0.2.14
 async-task-4.7.1
 async-trait-0.1.91
 at-spi2-core-2.62.0
+at-spi2-core-2.62.1
 atalkd.md
 athens.md
 atkmm-2.28.5
@@ -802,6 +803,9 @@ cargo-deps-vendor-staging
 cargo-nextest-0.9.149
 cargo-nextest-0.9.149-vendor
 cargo-nextest-0.9.149-vendor-staging
+cargo-nextest-0.9.151
+cargo-nextest-0.9.151-vendor
+cargo-nextest-0.9.151-vendor-staging
 cargo-package-adler2-2.0.1
 cargo-package-aead-0.6.0-rc.10
 cargo-package-aes-0.8.4
@@ -1909,16 +1913,19 @@ clang-20.1.8
 clang-21.1.8
 clang-22.1.8
 clang-23.1.3
+clang-23.1.5
 clang-src-20.1.8
 clang-src-21.1.8
 clang-src-22.1.8
 clang-src-23.1.3
+clang-src-23.1.5
 clang-sys-1.8.1
 clang-tools-23.1.3
 clang-wrapper-20.1.8
 clang-wrapper-21.1.8
 clang-wrapper-22.1.8
 clang-wrapper-23.1.3
+clang-wrapper-23.1.5
 clap-4.5.13
 clap-4.5.21
 clap-4.5.58
@@ -1956,7 +1963,9 @@ clucene-core-2.3.3.4
 cmake-0.1.58
 cmake-4.4.4
 cmake-4.4.4_fish-completions
+cmake-4.5.0
 cmake-minimal-4.4.4
+cmake-minimal-4.5.0
 cmark-0.31.2
 cmdargs-0.10.22
 cmocka-2.0.2
@@ -2012,10 +2021,12 @@ compiler-rt-libc-20.1.8
 compiler-rt-libc-21.1.8
 compiler-rt-libc-22.1.8
 compiler-rt-libc-23.1.3
+compiler-rt-libc-23.1.5
 compiler-rt-src-20.1.8
 compiler-rt-src-21.1.8
 compiler-rt-src-22.1.8
 compiler-rt-src-23.1.3
+compiler-rt-src-23.1.5
 compiler-rt-static-wasm32-unknown-wasip1-21.1.8
 concurrent-output-1.10.21
 concurrent-queue-2.5.0
@@ -2130,6 +2141,7 @@ cubeb-0-unstable-2026-09-16
 culmus-0.133
 cups-2.4.19
 cups-2.4.19_fish-completions
+cups-2.4.20
 cups-filters-2.0.1
 cups-gutenprint-binary-5.0.1
 cups-pdf-to-pdf-0-unstable-2021-12-22
@@ -2158,6 +2170,7 @@ dart-install-hook
 dart-sass-1.107.1
 dart-source-deps-3.13.0
 dash-0.5.13.5
+dash-0.5.13.6
 data-default-0.8.0.2
 data-default-class-0.2.0.0
 data-encoding-2.9.0
@@ -2177,6 +2190,7 @@ dbus-1
 dbus-1.16.2
 dbus-1.16.2-binlore
 dbus-1.16.2_fish-completions
+dbus-1.16.4
 dbus-broker-37
 dbus-broker-37_fish-completions
 dbus-codegen-0.12.0
@@ -2489,6 +2503,7 @@ exempi-2.6.6
 exfat-1.4.0
 exiv2-0.28.9
 expand-response-params
+expat-2.10.0
 expat-2.9.0
 expect-5.45.4
 expected_long_output
@@ -2793,6 +2808,7 @@ git-credentials
 git-lfs-3.8.1
 git-lfs-3.8.1-go-modules
 git-minimal-2.56.0
+git-minimal-2.56.1
 git.yazi-0-unstable-2026-09-18
 gitSetupHook
 githash-0.1.7.0
@@ -2811,6 +2827,7 @@ glfw-minecraft-3.4
 glib-2.90.0
 glib-2.90.0-binlore
 glib-2.90.0_fish-completions
+glib-2.90.1
 glib-networking-2.90.0
 glib-testing-0.2.0
 glibc-2.44
@@ -3181,6 +3198,7 @@ hugo-0.169.0
 hugo-0.169.0-go-modules
 hunspell-1.7.5
 hwdata-0.412
+hwdata-0.413
 hwdb.bin
 hwloc-2.15.0
 hyphen-2.8.9
@@ -3293,7 +3311,7 @@ initrd-bin-env
 initrd-fstab
 initrd-group
 initrd-hostname
-initrd-linux-7.3.4
+initrd-linux-7.3.6
 initrd-passwd
 initrd-release
 initrd-shadow
@@ -3609,6 +3627,7 @@ kpsewhich
 kpty-6.31.0
 kquickcharts-6.31.0
 krb5-1.22.2
+krb5-1.22.3
 krew-0.5.0
 krew-0.5.0-go-modules
 krunner-6.31.0
@@ -3676,6 +3695,7 @@ lemmy.md
 lens-5.3.6
 leptonica-1.87.0
 lerc-4.2.0
+lerc-4.3.0
 less-710
 less-710_fish-completions
 lessconfig
@@ -3838,6 +3858,7 @@ libiscsi-1.20.3
 libixion-0.20.0
 libjack2-1.9.22
 libjpeg-turbo-3.2.0
+libjpeg-turbo-3.2.1
 libjxl-0.12.0
 libjxl-0.8.2
 libkate-0.4.3
@@ -3942,8 +3963,11 @@ librest-0.10.2
 librevenge-0.0.6
 librist-0.2.11
 librsvg-2.63.0
+librsvg-2.63.4
 librsvg-deps-2.63.0-vendor
 librsvg-deps-2.63.0-vendor-staging
+librsvg-deps-2.63.4-vendor
+librsvg-deps-2.63.4-vendor-staging
 librsync-2.3.4
 librusty_v8-152.2.0
 libsamplerate-0.2.2
@@ -3966,7 +3990,9 @@ libsm-1.2.6
 libsmi-0.5.0
 libsndfile-1.2.2
 libsodium-1.0.22-unstable-2026-10-15
+libsodium-1.0.22-unstable-2026-11-07
 libsoup-3.8.0
+libsoup-3.8.1
 libspa-0.10.0
 libspa-sys-0.10.0
 libspatialaudio-0.3.0
@@ -4092,9 +4118,9 @@ link
 link-cplusplus-1.0.12
 linked-hash-map-0.5.6
 linked_hash_set-0.1.6
-linux-7.3.4
-linux-7.3.4-modules
-linux-7.3.4-modules-shrunk
+linux-7.3.6
+linux-7.3.6-modules
+linux-7.3.6-modules-shrunk
 linux-cachyos-config
 linux-firmware-20261019
 linux-firmware-20261019-zstd
@@ -4133,10 +4159,12 @@ lld-src-21.1.8
 lld-src-22.1.8
 lld-src-23.1.3
 llhttp-9.4.3
+llhttp-9.4.4
 llvm-20.1.8
 llvm-21.1.8
 llvm-22.1.8
 llvm-23.1.3
+llvm-23.1.5
 llvm-binutils-21.1.8
 llvm-binutils-23.1.3
 llvm-binutils-wrapper-21.1.8
@@ -4145,14 +4173,17 @@ llvm-src-20.1.8
 llvm-src-21.1.8
 llvm-src-22.1.8
 llvm-src-23.1.3
+llvm-src-23.1.5
 llvm-tblgen-20.1.8
 llvm-tblgen-21.1.8
 llvm-tblgen-22.1.8
 llvm-tblgen-23.1.3
+llvm-tblgen-23.1.5
 llvm-tblgen-src-20.1.8
 llvm-tblgen-src-21.1.8
 llvm-tblgen-src-22.1.8
 llvm-tblgen-src-23.1.3
+llvm-tblgen-src-23.1.5
 llvmCcAndBintools
 lm-sensors-3.6.2
 lmdb-0.9.36
@@ -4529,6 +4560,7 @@ nextcloud.md
 nftables-1.1.7
 nghttp2-1.70.0
 nghttp3-1.18.0
+nghttp3-1.19.0
 ngtcp2-1.23.0
 ngtcp2-1.26.0
 nikto-2.6.1
@@ -4724,12 +4756,12 @@ nvidia-container-toolkit-1.20.1
 nvidia-egl-external-platforms
 nvidia-egl-external-platforms-x32
 nvidia-modprobe-615.71.09
-nvidia-open-615.78.08-7.3.4
-nvidia-settings-615.78.08
-nvidia-settings-615.78.08_fish-completions
+nvidia-open-620.73.04-7.3.6
+nvidia-settings-620.73.04
+nvidia-settings-620.73.04_fish-completions
 nvidia-vaapi-driver-0.0.18
-nvidia-x11-615.78.08
-nvidia-x11-615.78.08_fish-completions
+nvidia-x11-620.73.04
+nvidia-x11-620.73.04_fish-completions
 nyacc-1.09.1
 nyacc-1.09.1-builder
 obex-data-server-0.4.6
@@ -5427,7 +5459,7 @@ protobuf-java-3.19.6.jar
 protobuf-java-3.19.6.pom
 protobuf-parent-3.19.6.pom
 protoc-gen-dart-25.1.0
-proton-cachyos
+proton-cachyos-11.0.20261015
 proton-ge-bin-GE-Proton11-12
 protontricks-1.15.0
 protontricks-1.15.0_fish-completions
@@ -5537,6 +5569,7 @@ pub-webkit_inspection_protocol-1.2.1
 pub-xml-7.1.0
 pub-yaml-3.1.4
 publicsuffix-list-0-unstable-2026-09-02
+publicsuffix-list-0-unstable-2026-10-22
 pugixml-1.16
 pulldown-cmark-0.13.4
 pulldown-cmark-escape-0.11.0
@@ -6049,6 +6082,7 @@ python3.14-chardet-6.0.0.post1
 python3.14-charset-normalizer-3.5.1
 python3.14-cli-helpers-2.15.1
 python3.14-click-8.4.2
+python3.14-click-8.5.1
 python3.14-click-log-0.4.0
 python3.14-cloudpickle-3.1.2
 python3.14-cmake-4.4.4
@@ -6069,6 +6103,7 @@ python3.14-curio-1.6-unstable-2024-04-11
 python3.14-curl-cffi-0.16.3
 python3.14-cycler-0.12.1
 python3.14-cython-3.3.0
+python3.14-cython-3.3.1
 python3.14-cython-test-exception-raiser-1.0.2
 python3.14-dask-2026.8.0
 python3.14-dataclasses-json-0.6.7
@@ -6123,6 +6158,7 @@ python3.14-filelock-4.2.4
 python3.14-filetype-1.2.0
 python3.14-fixtures-4.3.2
 python3.14-flake8-7.4.1
+python3.14-flake8-7.5.0
 python3.14-flaky-3.8.1
 python3.14-flasgger-0.9.7.1
 python3.14-flask-3.1.3
@@ -6164,6 +6200,7 @@ python3.14-hatch-regex-commit-0.0.4
 python3.14-hatch-requirements-txt-0.4.1
 python3.14-hatch-vcs-0.5.0
 python3.14-hatchling-1.32.0
+python3.14-hatchling-1.33.0
 python3.14-hid-parser-0.1.0
 python3.14-hpack-4.2.0
 python3.14-html5lib-1.1-unstable-2024-02-21
@@ -6243,6 +6280,7 @@ python3.14-lxml-6.1.3
 python3.14-lz4-4.4.5
 python3.14-mako-1.4.1
 python3.14-markdown-3.11.0
+python3.14-markdown-3.11.3
 python3.14-markdown-it-py-4.2.0
 python3.14-markdown2-2.5.5
 python3.14-markupsafe-3.0.4
@@ -6362,6 +6400,7 @@ python3.14-pyclipper-1.4.0
 python3.14-pycodestyle-2.15.0
 python3.14-pycountry-26.2.16
 python3.14-pycparser-3.00
+python3.14-pycparser-3.12
 python3.14-pycrypto-3.23.0
 python3.14-pycryptodome-3.23.0
 python3.14-pycryptodome-test-vectors-1.0.14
@@ -6377,9 +6416,11 @@ python3.14-pydocstyle-6.3.0
 python3.14-pyelftools-0.32
 python3.14-pyfakefs-6.2.0
 python3.14-pyflakes-4.0.3
+python3.14-pyflakes-4.1.0
 python3.14-pygit2-1.20.1
 python3.14-pygments-2.21.0
 python3.14-pygobject-3.58.0
+python3.14-pygobject-3.58.1
 python3.14-pyhamcrest-2.1.0
 python3.14-pyjwt-2.15.1
 python3.14-pylama-8.4.1
@@ -6423,6 +6464,7 @@ python3.14-pytest-9.1.1
 python3.14-pytest-archon-0.0.7
 python3.14-pytest-asyncio-0.26.0
 python3.14-pytest-asyncio-1.4.1
+python3.14-pytest-asyncio-1.4.1.post1
 python3.14-pytest-codspeed-5.0.3
 python3.14-pytest-cov-stub-1.0.0
 python3.14-pytest-datadir-1.8.0
@@ -6912,6 +6954,7 @@ rsa
 rspolib-0.1.2
 rsync-3.5.0
 rsync-3.5.0_fish-completions
+rsync-3.5.2
 rt5677-firmware-4.16-10
 rt5677-firmware-4.16-10-zstd
 rtkit-0.14
@@ -7481,6 +7524,8 @@ swappy-1.8.0
 swappy-1.8.0_fish-completions
 swash-0.2.10
 swig-4.4.1
+swig-4.5-compat
+swig-4.5.1
 switch-inhibitors
 switch-to-configuration-0.1.0
 switch-to-configuration-ng
@@ -7524,7 +7569,9 @@ systemd-boot
 systemd-default-tmpfiles
 systemd-lock-handler.md
 systemd-minimal-262
+systemd-minimal-262.2
 systemd-minimal-libs-262
+systemd-minimal-libs-262.2
 systemtap
 systemtap-5.5
 szurubooru.md
@@ -8031,7 +8078,7 @@ vlc-3.0.24
 vmware-bootstrap
 vmware-config
 vmware-modconfig
-vmware-modules-workstation-25h2-20251015-7.3.4
+vmware-modules-workstation-25h2-20251015-7.3.6
 vmware-unpack-env-25H2u1
 vmware-unpack-env-25H2u1-bwrap
 vmware-unpack-env-25H2u1-fhsenv-profile
@@ -8368,6 +8415,7 @@ xsimd-14.3.0
 xterm-412
 xtrans-1.6.0
 xvfb-21.1.24
+xvfb-21.1.25
 xvfb-run-1+g87f6705
 xvidcore-1.3.7
 xwayland-24.1.15
@@ -8376,6 +8424,7 @@ xwininfo-1.1.6
 xxd
 xxd-tinyxxd-1.3.17
 xxhash-0.8.3
+xxhash-0.8.4
 xz-1.9.jar
 xz-1.9.pom
 xz-5.8.3
@@ -8458,6 +8507,7 @@ zizmor-1.32.0-vendor-staging
 zizmor-1.32.0_fish-completions
 zlib-0.7.1.1
 zlib-1.3.2
+zlib-1.4
 zlib-ng-2.3.3
 zlib-rs-0.5.2
 zlib.gn
