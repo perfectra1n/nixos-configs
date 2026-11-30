@@ -47,6 +47,13 @@
       "type": "http",
       "url": "${NEXTCLOUD_MCP_URL}"
     },
+    "kanbot": {
+      "type": "http",
+      "url": "${KANBOT_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${KANBOT_MCP_BEARER}"
+      }
+    },
     "claude-design": {
       "type": "http",
       "url": "https://api.anthropic.com/v1/design/mcp"

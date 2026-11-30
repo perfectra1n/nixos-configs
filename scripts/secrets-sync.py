@@ -116,6 +116,11 @@ FISHENV_MANIFEST = [
     # and reachable only via envoy-internal — same shape as konflate: URL-only, vault-backed for the
     # internal hostname.
     ("NEXTCLOUD_MCP_URL",            "Nextcloud MCP",        "field", "mcp_url"),
+    # kanbot's OPERATOR endpoint (/mcp, `[mcp] enabled = true` on the daemon) — not the per-card
+    # stdio `kanbot mcp` it injects into the sessions it launches. The bearer is a kb_… API key
+    # that acts as the signed-in human and can start sessions, so it is per-machine and revocable.
+    ("KANBOT_MCP_URL",               "Kanbot MCP",           "field", "mcp_url"),
+    ("KANBOT_MCP_BEARER",            "Kanbot MCP",           "field", "mcp_bearer"),
     # memini is PLUGIN-ONLY (no manual server in mcp.json): the memini@memini plugin bundles its own
     # MCP server + hooks + skills, all reading config from the SHELL ENV. It wants the base URL WITHOUT
     # /mcp (it re-appends /mcp itself) + MEMINI_API_KEY. Both derive from the one "Memini MCP" item —

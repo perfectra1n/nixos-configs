@@ -106,6 +106,11 @@
   # livelocks (desktop, 2026-10-19, during a rust-lld link). One compressed-swap layer only.
   boot.kernelParams = [ "zswap.enabled=0" ];
 
+  # ntsync is built as a module but nothing autoloads it, so /dev/ntsync never shows up and
+  # Proton's PROTON_USE_NTSYNC=1 quietly falls back to fsync. Load it at boot so games can use the
+  # kernel's NT sync primitives (ProtonDB reports that use it have less stutter).
+  boot.kernelModules = [ "ntsync" ];
+
   environment.systemPackages = with pkgs; [
     mangohud     # in-game perf overlay (FPS, frametimes, temps)
     heroic       # Epic / GOG / Amazon launcher

@@ -102,3 +102,13 @@ cargo_lock = ["Cargo.lock"]
 # renovate: datasource=github-releases depName=jkcoxson/netmuxd extractVersion=^v(?<version>.+)$
 src.manual = "0.4.4"
 fetch.url = "https://github.com/jkcoxson/netmuxd/releases/download/v$ver/netmuxd-x86_64-unknown-linux-gnu.tar.gz"
+
+# mise — jdx/mise, pinned to upstream releases instead of nixpkgs. Repos gate on a hard
+# `min_version` that tracks mise's (several-a-week) releases, and nixos-unstable trails those by
+# days to weeks — so the nixpkgs build regularly refuses to run in them, and a store-path install
+# can't self-update its way out. The -musl asset is a fully static bare binary, so home/common.nix
+# installs it as-is (no build, no patchelf) and Renovate lands new releases within hours.
+[mise]
+# renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
+src.manual = "2026.11.16"
+fetch.url = "https://github.com/jdx/mise/releases/download/v$ver/mise-v$ver-linux-x64-musl"

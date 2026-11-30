@@ -91,6 +91,21 @@
         },
         "version": "2.3.1"
     },
+    "mise": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "mise",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-T7OeqHC7v66WhYD82iUrtUMwXJsO3/ZFsFly91KZWSQ=",
+            "type": "url",
+            "url": "https://github.com/jdx/mise/releases/download/v2026.11.16/mise-v2026.11.16-linux-x64-musl"
+        },
+        "version": "2026.11.16"
+    },
     "netmuxd": {
         "cargoLock": null,
         "date": null,
