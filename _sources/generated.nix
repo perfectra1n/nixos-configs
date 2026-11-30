@@ -33,10 +33,10 @@
   };
   kubectl = {
     pname = "kubectl";
-    version = "1.37.2";
+    version = "1.37.3";
     src = fetchurl {
-      url = "https://dl.k8s.io/release/v1.37.2/bin/linux/amd64/kubectl";
-      sha256 = "sha256-wESHUj56p9FJP3gIF0yJnbk9epz1dTFCDNdrm9QV+PQ=";
+      url = "https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl";
+      sha256 = "sha256-mhtVryeVsl3SiNvvYjh9ubVTAIerkY0oxq0Gfy48sHw=";
     };
   };
   libratbag = {
@@ -84,18 +84,18 @@
   };
   sofka = {
     pname = "sofka";
-    version = "0.37.0";
+    version = "0.40.0";
     src = fetchurl {
-      url = "https://github.com/nklmilojevic/sofka/releases/download/v0.37.0/sofka-v0.37.0-x86_64-unknown-linux-gnu.tar.gz";
-      sha256 = "sha256-xG+BsOpHE6B89pCxo9gQeDFpcjNvxxQeav3eaCpHACk=";
+      url = "https://github.com/nklmilojevic/sofka/releases/download/v0.40.0/sofka-v0.40.0-x86_64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-gmP5gk51t9E66GK6yfV8djcjenL7HJM1E5vE2Lc7jAc=";
     };
   };
   talosctl = {
     pname = "talosctl";
-    version = "1.14.6";
+    version = "1.14.7";
     src = fetchurl {
-      url = "https://github.com/siderolabs/talos/releases/download/v1.14.6/talosctl-linux-amd64";
-      sha256 = "sha256-Eazef3V4/+nL5vuDSbNFlQZfWX3ghCYVmC41CzZd6Yc=";
+      url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-amd64";
+      sha256 = "sha256-gj3rhuINefCNAAsmbmPkv/x3LugDZM5AW61WWbys+xg=";
     };
   };
 }
