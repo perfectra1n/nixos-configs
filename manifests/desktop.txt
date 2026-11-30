@@ -2382,6 +2382,7 @@ either-5.0.3-r2.cabal
 electron-43.8.7
 electron-44.10.2
 electron-45.2.3
+electron-45.4.1
 electron-unwrapped-43.8.7
 electron-unwrapped-44.10.2
 electron-unwrapped-45.2.3
@@ -7345,8 +7346,8 @@ trifecta-2.1.4
 trifecta-2.1.4-r2.cabal
 trilium-atvik
 trilium-atvik_fish-completions
-trilium-desktop-0.107.0-ceb43a9
-trilium-desktop-0.107.0-ceb43a9-dependency-list
+trilium-desktop-0.108.0-15b9508
+trilium-desktop-0.108.0-15b9508-dependency-list
 trilium-desktop-cmfix
 trilium-desktop-cmfix-wmclass
 trilium-desktop-cmfix-wmclass_fish-completions
