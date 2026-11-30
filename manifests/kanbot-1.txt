@@ -632,8 +632,6 @@ diffutils-static-3.12
 diffutils-static-get-version-3.12
 digest-0.0.2.1
 digest-0.10.7
-direnv-2.38.2
-direnv-2.38.2-go-modules
 discourse.md
 dispatch2-0.3.1
 display.md
@@ -1835,9 +1833,8 @@ ministream-0.99.1
 miniz_oxide-0.8.9
 minizip-1.4
 mirrors-list
-mise-2026.10.17
-mise-2026.10.17-vendor
-mise-2026.10.17-vendor-staging
+mise-2026.11.16
+mise-v2026.11.16-linux-x64-musl
 mjolnir.md
 mjpegtools-2.2.1
 mkpasswd-5.6.6
