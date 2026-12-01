@@ -10,7 +10,7 @@
  * upstream's idevicename.c uses for DeviceName, aimed at the wireless_lockdown domain.
  *
  * The key is what Finder exposes as "Show this iPhone when on Wi-Fi". Without it the phone
- * never advertises _apple-mobdev2._tcp, so usbmuxd2 cannot discover it and the nightly job
+ * never advertises _apple-mobdev2._tcp, so no muxer can discover it and the nightly job
  * in modules/ios-backup.nix polls `idevice_id -n` until it gives up — every night, forever,
  * while USB backups keep working fine. That asymmetry makes it a confusing thing to debug,
  * hence a dedicated tool rather than a documented manual step.

@@ -13,8 +13,12 @@ corpus runs `idevicebackup2` in Kubernetes for exactly this reason — a pod wou
 `hostNetwork`, a custom image, and the pairing records smuggled in as secrets. The desktop is
 the box the phones physically plug into, so pairing machine = backup machine and all of that
 disappears. Stack: `libimobiledevice` (`idevicebackup2 -n`) over **two** muxers —
-**usbmuxd2** for USB (drop-in for `services.usbmuxd`) and **netmuxd** for Wi-Fi, running as a
-shim on `127.0.0.1:27015` that forwards USB requests up to usbmuxd2.
+stock **usbmuxd** for USB and **netmuxd** for Wi-Fi, running as a shim on `127.0.0.1:27015`
+that forwards USB requests up to usbmuxd.
+
+USB was served by usbmuxd2 until 2026-12-01. It was dropped after it missed a hotplug outright
+and then broke an OS update twice (see [Updating iOS from this desktop](#updating-ios-from-this-desktop));
+with netmuxd owning Wi-Fi it had nothing left to offer over the maintained reference daemon.
 
 usbmuxd2 advertises Wi-Fi support, and this module originally relied on it to avoid any
 out-of-tree pin. That does not survive contact with modern iOS. Verified against **iOS 26.6.1**
@@ -146,6 +150,31 @@ idevicebackup2 restore --system --settings /mnt/main_smb/Jon/ios_backups
 It will ask for the backup password from Bitwarden. Restoring onto a brand-new phone requires
 pairing it first (`idevicepair pair`).
 
+## Updating iOS from this desktop
+
+Attended, rare, and not automated. `idevicerestore` is on PATH for it. The on-device
+Settings → Software Update is still the lower-risk route; this is for when you want it done
+from here.
+
+```sh
+idevice_id -l                                   # device visible over USB, Trust accepted
+ideviceinfo -s | grep -E 'ProductType|ProductVersion'
+# download the signed IPSW for that ProductType (ipsw.me lists them) and verify its sha256
+sudo idevicerestore -u <UDID> <file>.ipsw       # NO -e: update in place, data kept
+```
+
+- **Never pass `-e`** unless you mean to wipe: it is the only difference between an update and
+  a full erase. The log must say `This restore will update the device without erasing user data`.
+- **Take a backup first** if the device isn't already in the nightly set.
+- The device changes USB identity three times (normal → recovery → restore ramdisk) and each
+  hop is a hotplug the muxer has to catch. That is exactly where usbmuxd2 failed on 2026-12-01
+  (iPad Air 5, 26.2 → 27.2.1): `Unable to connect to device in restore mode`, twice, both before
+  anything was written. Stock usbmuxd went straight through.
+- A failed attempt can leave the device in recovery (cable icon) with the OS untouched. Either
+  re-run the same command with `-i 0x<ECID>` in place of `-u` (`-u` only matches normal mode;
+  the ECID is the second half of the UDID), or back out with `sudo nix shell nixpkgs#libirecovery -c irecovery -n` ("exit recovery loop"),
+  which boots the old OS again.
+
 ## Troubleshooting
 
 | Symptom | Likely cause |
@@ -154,6 +183,7 @@ pairing it first (`idevicepair pair`).
 | Device never appears in `idevice_id -n` even nearby | `idevice-wifi-sync on` not run (see above — note it is NOT `idevicepair wifi on`, which does not exist), trust revoked (re-pair over USB), or netmuxd wedged — `systemctl restart netmuxd`. Remember `idevice_id -n` needs `USBMUXD_SOCKET_ADDRESS=127.0.0.1:27015` to reach netmuxd at all. |
 | Backup fails right after an iOS major update | libimobiledevice lagging Apple's protocol changes — check nixpkgs for a bump; this historically happens around September releases. |
 | `Backup Aborted.` + `Could not receive from mobilebackup2 (-4)` partway through | The phone slept mid-transfer — check the netmuxd journal for `Heartbeat(SleepyTime)`. Apple's Wi-Fi sync assumes the device is **on power**; the 03:00 timer targets that. The service retries 3× and `--full` resumes into the existing tree, so a partial transfer is never wasted. |
+| Plugged in over USB but `idevice_id -l` is empty | Check the muxer journal (`journalctl -u usbmuxd`) for a failed claim at plug-in time and `cat /sys/bus/usb/devices/<port>/bConfigurationValue`: `1` means the device was never switched to the mux configuration. `sudo systemctl restart usbmuxd` re-scans. This was a usbmuxd2 failure mode; on stock usbmuxd it should not recur. |
 | `idevice_id -n` empty but `avahi-browse -rt _apple-mobdev2._tcp` shows the phone | The muxer isn't consuming the advertisement. `systemctl status netmuxd` — if it's down, the Wi-Fi path is gone. This is also the exact signature of usbmuxd2 trying to serve Wi-Fi (see above); netmuxd must own that path. |
 | Wi-Fi tools work in the service but not by hand | `USBMUXD_SOCKET_ADDRESS=127.0.0.1:27015` is set only inside `ios-backup.service` and the `ios:*` tasks, deliberately — a global would break plain USB tooling (and GVfs iPhone mounting) whenever netmuxd was down. Export it for ad-hoc `idevice*` calls. |
 | Backup fails immediately with a mount error | The share is unreachable. The unit declares `RequiresMountsFor` on it, so it fails fast rather than half-writing a backup. Check `findmnt /mnt/main_smb` and the NAS. |

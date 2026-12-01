@@ -31,7 +31,7 @@ nas_host=192.168.2.155
 nas_ds=main_pool/main_dataset/smb_folder
 
 # Point idevice* at netmuxd when it is up: it serves Wi-Fi devices itself and forwards USB on
-# to usbmuxd2, so this one address covers both transports. When it is down, fall through to the
+# to usbmuxd, so this one address covers both transports. When it is down, fall through to the
 # plain unix socket so at least the USB half of this report still works.
 if [ "$(systemctl is-active netmuxd 2>/dev/null)" = active ]; then
   export USBMUXD_SOCKET_ADDRESS=127.0.0.1:27015
@@ -46,13 +46,14 @@ for u in usbmuxd netmuxd avahi-daemon; do
   st=$(systemctl is-active "$u" 2>/dev/null)
   if [ "$st" = active ]; then ok "$u" "$st"; else bad "$u" "${st:-unknown}"; fi
 done
-# usbmuxd2 only owns USB here (netmuxd owns Wi-Fi), but name what is running anyway: a swap
-# back to stock usbmuxd would still be worth noticing.
+# Stock usbmuxd owns USB (netmuxd owns Wi-Fi). Name what is running: usbmuxd2 was dropped
+# 2026-12-01 for missing hotplugs and breaking idevicerestore (modules/ios-backup.nix header),
+# so a swap back to it is worth flagging rather than discovering mid-flash.
 exec_line=$(systemctl show usbmuxd -p ExecStart --value 2>/dev/null)
 case "$exec_line" in
-  *usbmuxd2*) ok "usbmuxd flavour" "usbmuxd2 (USB path)" ;;
+  *usbmuxd2*) warn "usbmuxd flavour" "usbmuxd2 — known-flaky on USB, see modules/ios-backup.nix" ;;
   "")         warn "usbmuxd flavour" "could not read ExecStart" ;;
-  *)          warn "usbmuxd flavour" "not usbmuxd2 — fine for USB, but unexpected" ;;
+  *)          ok "usbmuxd flavour" "stock usbmuxd (USB path)" ;;
 esac
 
 hdr "tooling"
@@ -81,8 +82,8 @@ else
   bad "over Wi-Fi" "no network devices — the nightly job will DISCOVERY-TIMEOUT (check netmuxd's journal)"
 fi
 
-# What usbmuxd2 actually keys off. Browsing this directly separates "phone isn't advertising"
-# (device-side: EnableWifiConnections) from "usbmuxd2 isn't consuming it" (host-side).
+# What Wi-Fi discovery actually keys off. Browsing this directly separates "phone isn't
+# advertising" (device-side: EnableWifiConnections) from "netmuxd isn't consuming it" (host-side).
 adv=$(timeout 6 avahi-browse -rpt _apple-mobdev2._tcp 2>/dev/null | grep -c '^=' )
 if [ "${adv:-0}" -gt 0 ]; then
   ok "mDNS _apple-mobdev2" "$adv record(s) on the LAN"

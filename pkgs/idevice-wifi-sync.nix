@@ -5,7 +5,7 @@
 #
 # Why C rather than reaching for pymobiledevice3: the whole job is one lockdownd_set_value()
 # call against a library that is ALREADY in this host's closure (libimobiledevice, pulled in
-# by idevicebackup2 and usbmuxd2). pymobiledevice3 would reimplement the entire lockdown
+# by idevicebackup2 and usbmuxd). pymobiledevice3 would reimplement the entire lockdown
 # protocol in Python for that one call, and its pyimg4 dependency is genuinely broken against
 # nixpkgs' asn1 3.x — not conservatively marked, it fails decoding at runtime. See main.c's
 # header for why libimobiledevice's own tools can't do this.

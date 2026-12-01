@@ -16,14 +16,25 @@
 # snapshots, which had quietly reduced this whole scheme to one overwritable copy. That is why
 # `mise run ios:status` now asserts a recent snapshot instead of trusting the arrangement.
 #
-# ── Muxer: usbmuxd2 for USB, netmuxd for Wi-Fi ──
+# ── Muxer: stock usbmuxd for USB, netmuxd for Wi-Fi ──
 # Two daemons, because on modern iOS neither covers both:
-#   usbmuxd2 (nixpkgs)  — USB devices + the /var/run/usbmuxd socket every idevice* tool expects.
+#   usbmuxd  (nixpkgs)  — USB devices + the /var/run/usbmuxd socket every idevice* tool expects.
 #   netmuxd  (nvfetcher)— Wi-Fi devices, on 127.0.0.1:27015, in --upstream-usbmuxd SHIM mode so
-#                         it forwards USB requests to usbmuxd2. A client pointed at that address
+#                         it forwards USB requests to usbmuxd. A client pointed at that address
 #                         therefore sees BOTH transports through one socket.
 #
-# Why not usbmuxd2 alone, given it advertises Wi-Fi support? Its Dec-2023 snapshot cannot see
+# USB used to be usbmuxd2. Dropped 2026-12-01 after an iPad OS update from this box (see
+# docs/ios-backup.md, "Updating iOS from this desktop") showed its Dec-2023 snapshot is not
+# sound on USB either:
+#   - it lost the claim-interface race at hotplug ("Could not claim interface 1 … -4") and never
+#     retried, leaving the device in USB config 1 (PTP only) and invisible to `idevice_id -l`
+#     until the service was restarted;
+#   - it botched back-to-back connections ("Connection refused by device", "no connection found
+#     with snum=N"), which made idevicerestore fail twice at the restore-mode handoff. The same
+#     flash went straight through on stock usbmuxd.
+# With netmuxd owning Wi-Fi, usbmuxd2 had nothing left to offer over the maintained reference.
+#
+# Why was usbmuxd2 not enough alone, given it advertises Wi-Fi support? Its snapshot cannot see
 # modern iOS. Verified against iOS 26.6.1 on 2026-09-10: the phone advertises itself as
 #   de:08:9f:a6:76:cb@fe80::dc08:9fff:fea6:76cb-supportsRP-24._apple-mobdev2._tcp
 # and serves lockdown on 62078 — while its mDNS SRV record points at a port that is CLOSED.
@@ -86,7 +97,7 @@ let
   };
 
   # netmuxd's TCP listener. Clients reach BOTH transports through it (shim mode forwards USB on
-  # to usbmuxd2), but this is deliberately NOT exported as a global environment variable: if
+  # to usbmuxd), but this is deliberately NOT exported as a global environment variable: if
   # netmuxd were down, a global USBMUXD_SOCKET_ADDRESS would break plain USB tooling too —
   # including GVfs/Nemo mounting an iPhone for photos. The backup service sets it for itself,
   # and the ios:* mise tasks set it for themselves.
@@ -141,14 +152,14 @@ in
         # plistutil — a backup's Status.plist is a BINARY plist, so `mise run ios:status`
         # can't just grep it to report SnapshotState.
         pkgs.libplist
+        # For the attended "update/restore iOS from this box" job (docs/ios-backup.md). Not used
+        # by the nightly backup; on PATH so the runbook doesn't start with a `nix shell`.
+        pkgs.idevicerestore
       ];
 
-      services.usbmuxd = {
-        enable = true;
-        # Kept over stock usbmuxd for USB even though netmuxd now owns the Wi-Fi path: it is a
-        # drop-in for this same option and has proven fine on the wire we actually use it for.
-        package = pkgs.usbmuxd2;
-      };
+      # Default package = stock usbmuxd, on purpose — see the muxer section in the header for
+      # why usbmuxd2 was dropped. Don't set `package` back without re-reading it.
+      services.usbmuxd.enable = true;
 
       # The Wi-Fi half of the muxer story (see the header). Declared unconditionally, not behind
       # the secret gate, because pairing and `mise run ios:status` need network discovery before
@@ -159,7 +170,7 @@ in
         after = [ "network-online.target" "usbmuxd.service" "avahi-daemon.service" ];
         wants = [ "network-online.target" ];
         serviceConfig = {
-          # --disable-unix: usbmuxd2 owns /var/run/usbmuxd; netmuxd must not fight it for the
+          # --disable-unix: usbmuxd owns /var/run/usbmuxd; netmuxd must not fight it for the
           #   socket, so it listens on TCP only.
           # --upstream-usbmuxd <path>: given EXPLICITLY rather than relying on its default
           #   ("system usbmuxd or $USBMUXD_SOCKET_ADDRESS"), so this can never resolve back to
@@ -182,7 +193,8 @@ in
         environment.RUST_LOG = "info";
       };
 
-      # usbmuxd2 finds Wi-Fi devices through an Avahi client, so the daemon must run.
+      # Bonjour is how Wi-Fi devices are found at all (and what `mise run ios:status` browses to
+      # tell "phone isn't advertising" from "muxer isn't consuming it"), so the daemon must run.
       # Desktop already gets an identical block from modules/printing.nix — equal bool
       # definitions merge cleanly, and declaring it here keeps this module self-contained
       # (same convention printing.nix/miracast.nix already follow with each other).
@@ -210,7 +222,7 @@ in
         # rsync is gone with the staging step — idevicebackup2 writes to the share itself.
         path = [ pkgs.libimobiledevice ];
         # Point every idevice* call in this unit at netmuxd, which serves Wi-Fi devices itself
-        # and forwards USB up to usbmuxd2. Not set globally — see muxAddr above.
+        # and forwards USB up to usbmuxd. Not set globally — see muxAddr above.
         environment.USBMUXD_SOCKET_ADDRESS = muxAddr;
         serviceConfig = {
           Type = "oneshot";
