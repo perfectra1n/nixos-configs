@@ -42,6 +42,14 @@ in
     upsmon.monitor.cyberpower.user = "upsmon";
   };
 
+  # NUT keeps its PID files in NUT_STATEPATH=/var/lib/nut, which is persistent, not /run. At
+  # boot, a stale usbhid-ups-cyberpower.pid can name a PID that the NEW driver itself has been
+  # given (early-boot PIDs repeat almost exactly), so the driver "terminates the duplicate
+  # instance", i.e. SIGTERMs itself. upsdrv.service then fails and upsc reports "Driver not
+  # connected". `r` runs only at boot (systemd-tmpfiles --remove, before sysinit.target),
+  # so it can never delete a live PID file during a `switch`.
+  systemd.tmpfiles.rules = [ "r /var/lib/nut/*.pid" ];
+
   # requiredBy (not wantedBy): if generation somehow fails, upsd/upsmon must not start
   # and then loop on a missing LoadCredential path.
   systemd.services.nut-upsmon-password = {
