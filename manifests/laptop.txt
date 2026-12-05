@@ -3301,7 +3301,7 @@ initrd-bin-env
 initrd-fstab
 initrd-group
 initrd-hostname
-initrd-linux-7.3.6
+initrd-linux-7.3.7
 initrd-passwd
 initrd-release
 initrd-shadow
@@ -4091,9 +4091,9 @@ link
 link-cplusplus-1.0.12
 linked-hash-map-0.5.6
 linked_hash_set-0.1.6
-linux-7.3.6
-linux-7.3.6-modules
-linux-7.3.6-modules-shrunk
+linux-7.3.7
+linux-7.3.7-modules
+linux-7.3.7-modules-shrunk
 linux-cachyos-config
 linux-firmware-20261124
 linux-firmware-20261124-zstd
@@ -4585,7 +4585,6 @@ nix-nswrapper-2.35.6
 nix-perl-2.34.9
 nix-prefetch-docker
 nix-prefetch-git
-nix-prefetch-git-26.11
 nix-prefetch-git-27.05
 nix-store-2.34.9
 nix-store-2.35.6
@@ -8121,7 +8120,7 @@ vlc-3.0.24
 vmware-bootstrap
 vmware-config
 vmware-modconfig
-vmware-modules-workstation-25h2-20251015-7.3.6
+vmware-modules-workstation-25h2-20251015-7.3.7
 vmware-unpack-env-25H2u1
 vmware-unpack-env-25H2u1-bwrap
 vmware-unpack-env-25H2u1-fhsenv-profile
