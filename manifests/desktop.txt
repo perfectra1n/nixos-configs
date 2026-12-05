@@ -8124,6 +8124,7 @@ weechat.md
 weezl-0.1.12
 wf-recorder-0.6.0
 wf-recorder-0.6.0_fish-completions
+wg-ns
 wget-1.25.0
 wget-1.25.0_fish-completions
 wgpu-29.0.4

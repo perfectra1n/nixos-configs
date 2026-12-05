@@ -3798,6 +3798,7 @@ weechat-headless
 weechat-out-except-bin
 weechat-plugins
 weechat.md
+wg-ns
 wget-1.25.0
 wget-1.25.0_fish-completions
 wherefrom-compat-0.2.0.0

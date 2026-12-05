@@ -53,6 +53,8 @@ in
   home.packages = with pkgs; [
     # ── Claude Code account switcher (Python; source + tests in scripts/, spec in docs/) ──
     (import ../pkgs/claude-cred.nix { inherit pkgs; })
+    # ── wg-quick tunnels in their own netns (for remotes overlapping the home LAN) ──
+    (import ../pkgs/wg-ns.nix { inherit pkgs; })
 
     # ── Shell ──
     fish
