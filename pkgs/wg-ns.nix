@@ -1,12 +1,10 @@
-# wg-ns: run a wg-quick tunnel inside its own network namespace (see scripts/wg-ns.sh header).
-# One definition, two consumers like claude-cred: the flake's packages output (so `nix flake
-# check` shellchecks it) and home/common.nix (on PATH on every host). Used by the duck cluster
-# (~/repos/KUBE: `wg-ns duck …`) and Barakat office (barakat-dental-management/scripts/office-ns.sh)
-# tunnels, whose AllowedIPs overlap the home LAN. sudo is deliberately NOT a runtimeInput: it must
-# be the setuid /run/wrappers one from the caller's PATH.
+# wg-ns: run a WireGuard tunnel inside its own network namespace (see scripts/wg-ns.sh).
+# For remote networks whose addresses overlap the home LAN. Packaged like claude-cred: the
+# flake's packages output (so `nix flake check` shellchecks it) and home/common.nix (on PATH).
+# sudo is deliberately not a runtimeInput: it must be the setuid one from /run/wrappers.
 { pkgs }:
 pkgs.writeShellApplication {
   name = "wg-ns";
-  runtimeInputs = with pkgs; [ wireguard-tools iproute2 python3 gawk gnugrep gnused coreutils bash ];
+  runtimeInputs = with pkgs; [ wireguard-tools iproute2 coreutils gnugrep bash ];
   text = builtins.readFile ../scripts/wg-ns.sh;
 }

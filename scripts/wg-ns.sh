@@ -1,135 +1,144 @@
-# wg-ns — run a wg-quick tunnel inside its own network namespace, so ONLY commands you run through
-# it use the tunnel. The host's routing and DNS stay untouched. This is the fix when a remote network
-# overlaps the home LAN (e.g. both have 192.168.1.1): plain routing can't tell the two apart, a
-# namespace can.
+# wg-ns: run a WireGuard tunnel inside its own network namespace.
 #
-#   wg-ns <conf> up                  create namespace + tunnel from /etc/wireguard/<conf>.conf
-#   wg-ns <conf> down                remove namespace + tunnel
-#   wg-ns <conf> status              handshake, routes, optional reachability probe
-#   wg-ns <conf> exec -- <cmd...>    run a command inside, as you, with your environment
-#   wg-ns <conf> shell               interactive $SHELL inside
-#   wg-ns list                       namespaces that hold a wg-ns tunnel
-#
-# Per-tunnel knobs (environment variables, all optional):
-#   WG_NS_NAME   namespace name               (default: <conf>)
-#   WG_NS_IF     interface name, <=15 chars   (default: wg-<first 12 chars of conf>)
-#   WG_NS_DNS    resolvers inside, comma list (default: the conf's DNS=)
-#   WG_NS_MTU    interface MTU                (default: the conf's MTU=, else 1420)
-#   WG_NS_PROBE  host:port to test in status  (default: none)
-# Your whole environment carries into `exec`/`shell` (sudo -E), so set KUBECONFIG etc. before calling.
-# Inside, WG_NS is set to the namespace name — handy for prompts and for scripts that re-exec themselves.
-#
-# How: the interface is created in the MAIN namespace (so its encrypted UDP socket keeps using the
-# normal internet), configured with `wg-quick strip`, then MOVED into the namespace, where it gets
-# the address, MTU and AllowedIPs routes. Needs sudo. wg-quick itself is never run, so the conf's
-# PostUp/PreDown/Table lines are ignored.
+# Why: if the remote network uses the same addresses as your home LAN, `wg-quick up` on the host
+# breaks the LAN. With wg-ns, only commands started through `exec` or `shell` see the tunnel;
+# everything else on the machine keeps using the normal network.
 
 usage() {
   cat >&2 <<'EOF'
-usage: wg-ns <conf> up|down|status       tunnel from /etc/wireguard/<conf>.conf in netns <conf>
-       wg-ns <conf> exec -- <cmd...>     run a command inside, as you
-       wg-ns <conf> shell                interactive shell inside
-       wg-ns list                        namespaces holding a wg-ns tunnel
-env:   WG_NS_NAME WG_NS_IF WG_NS_DNS WG_NS_MTU WG_NS_PROBE (see header of wg-ns.sh)
+usage:
+  wg-ns NAME up                   start the tunnel from /etc/wireguard/NAME.conf
+  wg-ns NAME down                 stop it
+  wg-ns NAME status               show the handshake and routes
+  wg-ns NAME exec -- COMMAND...   run one command inside the tunnel
+  wg-ns NAME shell                open your shell inside the tunnel
+
+optional environment variables:
+  WG_NS_NAME    namespace name                 (default: NAME)
+  WG_NS_IF      interface name, max 15 chars   (default: wg-NAME)
+  WG_NS_DNS     DNS servers, comma separated   (default: DNS= from the conf)
+  WG_NS_PROBE   host:port that `status` tries  (default: none)
 EOF
   exit 2
 }
 
-# Root commands keep our PATH (nix-store wg/ip/wg-quick) whatever sudo's secure_path says.
-root() { sudo env "PATH=$PATH" "$@"; }
-
-ns_has_wg() { root ip -n "$1" -o link show type wireguard 2>/dev/null | grep -q .; }
-have_ns() { ip netns list 2>/dev/null | awk '{print $1}' | grep -qx "$NS"; }
-
-if [[ ${1:-} == list ]]; then
-  for n in $(ip netns list 2>/dev/null | awk '{print $1}'); do
-    ns_has_wg "$n" && echo "$n: $(root ip -n "$n" -o link show type wireguard | awk -F': ' '{print $2}' | cut -d@ -f1 | paste -sd' ')"
-  done
-  exit 0
-fi
-
 [[ $# -ge 2 ]] || usage
-WGNAME=$1; CMD=$2; shift 2
-CONF=/etc/wireguard/$WGNAME.conf
-NS=${WG_NS_NAME:-$WGNAME}
-IF=${WG_NS_IF:-wg-${WGNAME:0:12}}
+name=$1
+action=$2
+shift 2
 
-# shellcheck disable=SC2016  # awk program, passed through the root() wrapper
-conf_get() { root awk -F' *= *' -v k="$1" 'tolower($1)==tolower(k){print $2; exit}' "$CONF"; }
+conf=/etc/wireguard/$name.conf
+ns=${WG_NS_NAME:-$name}
+iface=${WG_NS_IF:-wg-$name}
+iface=${iface:0:15}   # Linux interface names are at most 15 characters
 
-up() {
-  if ip link show "$WGNAME" >/dev/null 2>&1; then
-    echo "error: '$WGNAME' is up in the main namespace. Run: sudo wg-quick down $WGNAME" >&2; exit 1
-  fi
-  if have_ns && root ip -n "$NS" link show "$IF" >/dev/null 2>&1; then echo "already up"; status; return; fi
-  root test -r "$CONF" || { echo "error: $CONF not found" >&2; exit 1; }
-  local addr mtu dns nets
-  addr=$(conf_get Address)
-  mtu=${WG_NS_MTU:-$(conf_get MTU)}; mtu=${mtu:-1420}
-  dns=${WG_NS_DNS:-$(conf_get DNS)}
-  # `ip route` rejects a CIDR with host bits set (confs often say 192.168.1.1/16); normalise them.
-  nets=$(conf_get AllowedIPs | tr ',' '\n' | python3 -I -c 'import sys, ipaddress
-for line in sys.stdin:
-    line = line.strip()
-    if line:
-        print(ipaddress.ip_network(line, strict=False))')
+die() { echo "error: $*" >&2; exit 1; }
 
-  have_ns || root ip netns add "$NS"
-  root ip -n "$NS" link set lo up
-  root ip link del "$IF" 2>/dev/null || true   # leftover from an interrupted `up`
-  root ip link add "$IF" type wireguard
-  # wg prints a harmless "nonzero host part" warning for such confs; hide only that line.
-  if ! root bash -c "wg setconf '$IF' <(wg-quick strip '$WGNAME') 2>&1 | { grep -v 'nonzero host part' >&2 || true; }; exit \${PIPESTATUS[0]}"; then
-    root ip link del "$IF"; echo "error: wg setconf failed" >&2; exit 1
-  fi
-  root ip link set "$IF" netns "$NS"
-  local a n d
-  for a in ${addr//,/ }; do root ip -n "$NS" addr add "$a" dev "$IF"; done
-  root ip -n "$NS" link set "$IF" mtu "$mtu" up
-  for n in $nets; do root ip -n "$NS" route replace "$n" dev "$IF"; done
-  # `ip netns exec` bind-mounts /etc/netns/<ns>/resolv.conf over /etc/resolv.conf inside.
-  root mkdir -p "/etc/netns/$NS"
-  { for d in ${dns//,/ }; do echo "nameserver $d"; done; echo "options edns0 timeout:2"; } \
-    | root tee "/etc/netns/$NS/resolv.conf" >/dev/null
-  echo "up: namespace '$NS', interface $IF (mtu $mtu), routes: $(echo "$nets" | paste -sd' ')"
-  status
+namespace_exists() { ip netns list | grep -q "^$ns\b"; }
+
+# Read Address, MTU and DNS from the conf. Keys are case-insensitive, as in wg-quick.
+read_conf() {
+  address='' mtu='' dns=''
+  while IFS='=' read -r key value; do
+    key=${key// /}
+    value=${value// /}
+    case ${key,,} in
+      address) address=$value ;;
+      mtu) mtu=$value ;;
+      dns) dns=$value ;;
+    esac
+  done < <(sudo cat "$conf")
 }
 
-down() {
-  if have_ns; then root ip netns del "$NS" && echo "namespace '$NS' removed"; else echo "namespace '$NS' not up"; fi
-  root ip link del "$IF" 2>/dev/null || true
-  root rm -rf "/etc/netns/$NS"
+start() {
+  if ip link show "$name" &>/dev/null; then
+    die "'$name' is already up on the host. Run: sudo wg-quick down $name"
+  fi
+  if namespace_exists && sudo ip -n "$ns" link show "$iface" &>/dev/null; then
+    echo "Already up."
+    show_status
+    return
+  fi
+  sudo test -f "$conf" || die "$conf not found"
+  read_conf
+
+  # 1. Create the interface on the host and load the keys and peer from the conf.
+  #    It is created on the host so its encrypted traffic keeps using the normal internet.
+  #    (`wg-quick strip` drops the wg-quick-only keys like Address and DNS.)
+  sudo ip link delete "$iface" 2>/dev/null || true   # leftover from a failed earlier start
+  sudo ip link add "$iface" type wireguard
+  sudo wg-quick strip "$name" | sudo wg setconf "$iface" /dev/stdin
+
+  # 2. Move the interface into the namespace.
+  namespace_exists || sudo ip netns add "$ns"
+  sudo ip link set "$iface" netns "$ns"
+
+  # 3. Inside the namespace: give it its address, bring it up, and route AllowedIPs through it.
+  #    `wg show allowed-ips` prints them cleaned up (192.168.1.1/16 -> 192.168.0.0/16).
+  for addr in ${address//,/ }; do
+    sudo ip -n "$ns" addr add "$addr" dev "$iface"
+  done
+  sudo ip -n "$ns" link set lo up
+  sudo ip -n "$ns" link set "$iface" mtu "${mtu:-1420}" up
+  for net in $(sudo ip netns exec "$ns" wg show "$iface" allowed-ips | cut -f2); do
+    sudo ip -n "$ns" route add "$net" dev "$iface"
+  done
+
+  # 4. DNS: `ip netns exec` shows /etc/netns/NS/resolv.conf as /etc/resolv.conf inside.
+  dns=${WG_NS_DNS:-$dns}
+  sudo mkdir -p "/etc/netns/$ns"
+  # shellcheck disable=SC2086  # split the space-separated list into one line per server
+  printf 'nameserver %s\n' ${dns//,/ } | sudo tee "/etc/netns/$ns/resolv.conf" >/dev/null
+
+  echo "Up: namespace '$ns', interface $iface."
+  show_status
 }
 
-status() {
-  if ! have_ns; then echo "namespace '$NS': not present"; return 1; fi
-  echo "== namespace '$NS'"
-  root ip netns exec "$NS" wg show "$IF" 2>/dev/null | sed -n 's/^\s*\(endpoint\|latest handshake\|transfer\):/  \1:/p'
-  root ip -n "$NS" route | sed 's/^/  route: /'
-  [[ -n ${WG_NS_PROBE:-} ]] || return 0
-  local h=${WG_NS_PROBE%:*} p=${WG_NS_PROBE#*:}
-  if root ip netns exec "$NS" timeout 4 bash -c "</dev/tcp/$h/$p" 2>/dev/null; then
-    echo "  probe $WG_NS_PROBE: reachable"
+stop() {
+  # Deleting the namespace also deletes the interface inside it.
+  if namespace_exists; then
+    sudo ip netns delete "$ns"
+    echo "Stopped: namespace '$ns' removed."
   else
-    echo "  probe $WG_NS_PROBE: NOT reachable"
+    echo "Not running."
   fi
-  if ip route get "$h" 2>/dev/null | grep -q "dev $WGNAME"; then echo "  note: main namespace still routes $h via $WGNAME"; fi
+  sudo rm -rf "/etc/netns/$ns"
 }
 
-run_exec() {
-  have_ns || { echo "error: namespace '$NS' not up (wg-ns $WGNAME up)" >&2; exit 1; }
-  [[ ${1:-} == -- ]] && shift
-  [[ $# -gt 0 ]] || { echo "usage: wg-ns $WGNAME exec -- <command...>" >&2; exit 2; }
-  # Enter as root (ip netns exec needs it), then drop straight back to the calling user with their
-  # environment, so ssh keys, mise tools, KUBECONFIG etc. behave exactly as outside.
-  exec sudo -E ip netns exec "$NS" sudo -E -u "$USER" env "PATH=$PATH" "HOME=$HOME" "WG_NS=$NS" "$@"
+show_status() {
+  namespace_exists || { echo "Not running."; return 1; }
+  sudo ip netns exec "$ns" wg show "$iface"
+  echo
+  echo "routes inside '$ns':"
+  sudo ip -n "$ns" route
+  if [[ -n ${WG_NS_PROBE:-} ]]; then
+    host=${WG_NS_PROBE%:*}
+    port=${WG_NS_PROBE#*:}
+    if sudo ip netns exec "$ns" timeout 4 bash -c "</dev/tcp/$host/$port" 2>/dev/null; then
+      echo "probe $WG_NS_PROBE: reachable"
+    else
+      echo "probe $WG_NS_PROBE: NOT reachable"
+    fi
+  fi
 }
 
-case $CMD in
-  up) up ;;
-  down) down ;;
-  status) status ;;
-  exec) run_exec "$@" ;;
-  shell) run_exec "${SHELL:-bash}" ;;
+run_inside() {
+  namespace_exists || die "not running. Start it with: wg-ns $name up"
+  # Entering a namespace needs root, so: sudo into the namespace, then sudo straight back to you.
+  # -E and the explicit PATH/HOME keep your environment (KUBECONFIG, ssh keys, mise tools, ...).
+  exec sudo -E ip netns exec "$ns" \
+    sudo -E -u "$USER" env "PATH=$PATH" "HOME=$HOME" "WG_NS=$ns" "$@"
+}
+
+case $action in
+  up) start ;;
+  down) stop ;;
+  status) show_status ;;
+  exec)
+    [[ ${1:-} == -- ]] && shift
+    [[ $# -gt 0 ]] || die "usage: wg-ns $name exec -- COMMAND..."
+    run_inside "$@"
+    ;;
+  shell) run_inside "${SHELL:-bash}" ;;
   *) usage ;;
 esac

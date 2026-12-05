@@ -290,7 +290,7 @@
           # switcher — but packaged here too so `nix run` works and CI realizes (and
           # flake8-gates) it. home/common.nix installs the same derivation into PATH.
           claude-cred = import ./pkgs/claude-cred.nix { inherit pkgs; };
-          # Netns-scoped WireGuard (duck cluster, Barakat office); same two-consumer pattern.
+          # WireGuard tunnels in their own network namespace; same two-consumer pattern.
           wg-ns = import ./pkgs/wg-ns.nix { inherit pkgs; };
 
           # Also here (not just modules/airplay.nix) so `nix flake check` realizes the Go build
