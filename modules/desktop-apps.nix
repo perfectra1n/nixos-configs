@@ -20,6 +20,28 @@ let
     '';
   };
 
+  # Bolt — open-source Jagex Launcher stand-in. Jagex Accounts became mandatory (Nov 2026), so
+  # RuneLite/HDOS can no longer log in standalone; they must be started by a launcher that does
+  # the Jagex OAuth and hands the client a session. The official launcher is Windows/macOS only.
+  # Scaling: RuneLite is Java Swing on XWayland and hyprland.lua sets
+  # xwayland.force_zero_scaling, so it renders 1:1 on the 4K panels — microscopic text. Bolt
+  # runs its OWN downloaded RuneLite jar with its own JDK (nixpkgs' runelite wrapper is
+  # bypassed), so the scale goes in JAVA_TOOL_OPTIONS, which every JVM reads and Bolt's FHS env
+  # passes through to both the RuneLite launcher and the client it spawns. Integer 2 keeps Swing
+  # text crisp; fractional uiScale can leave rendering artifacts. (Don't rely on RuneLite's
+  # `--configure` dialog: it writes settings.json to the CWD, not ~/.runelite.)
+  # The .desktop entry is `Exec=bolt-launcher` (PATH lookup), so app-launcher starts get this too.
+  # Bolt gives the client its own HOME, so RuneLite's profiles/plugins live in
+  # ~/.local/share/bolt-launcher/.runelite — NOT ~/.runelite (restore backups there).
+  bolt-scaled = pkgs.symlinkJoin {
+    name = "bolt-launcher-scaled";
+    paths = [ pkgs.bolt-launcher ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/bolt-launcher --set JAVA_TOOL_OPTIONS "-Dsun.java2d.uiScale=2"
+    '';
+  };
+
   # dms-idle-inhibit-watchdog — a small idle POLICY daemon (run by the dms-idle-watchdog user
   # service below). It lets the monitors DPMS-off when genuinely idle, while keeping them awake
   # whenever something real is happening. DMS honors every org.freedesktop.ScreenSaver inhibit
@@ -328,6 +350,10 @@ in
       dms-idle-inhibit-watchdog  # releases leaked ScreenSaver inhibits so monitors can DPMS-off; runs as the
                                  # dms-idle-watchdog user service (below) — in PATH only for manual debug runs
       prismlauncher       # Minecraft launcher (maintained MultiMC fork)
+      bolt-scaled         # Bolt: Jagex-Account launcher for RuneLite/HDOS (OSRS) — standalone RuneLite
+                          #   logins are dead; Bolt downloads + launches RuneLite itself. Wrapped so
+                          #   RuneLite's UI isn't tiny under force_zero_scaling (see let-binding)
+      hdos                # HDOS — alternative Old School RuneScape client (unfree)
       nomachine-client    # NoMachine remote-desktop client (unfree)
       rustdesk            # RustDesk remote-desktop client (FOSS, AGPL) — replaced anydesk, whose
                           #   pinned tarball 404s once AnyDesk deletes old versions from their CDN

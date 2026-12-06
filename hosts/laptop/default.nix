@@ -8,11 +8,6 @@
 
   networking.hostName = "laptop";
 
-  # RuneLite (modules/osrs.nix): the default 2x is sized for the desktop's 4K panels; on this
-  # 2560x1600 eDP (Hyprland scale 1.333) it blows the client up far past the rest of the UI.
-  # 1.5 lands near the panel scale; 1 is crisp but small. Fractional is the accepted trade here.
-  osrs.uiScale = "1.5";
-
   # CachyOS kernel (chaotic-nyx) — built-in sched_ext + gaming tuning, pairs with the scx
   # scheduler in modules/gaming.nix. The chaotic module (+ its binary cache) comes from
   # inputs.chaotic.nixosModules.default, added to this host's extraModules in flake.nix; do

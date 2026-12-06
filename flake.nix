@@ -174,7 +174,6 @@
         ./modules/sigma-crowdstrike-fix.nix # stale nixpkgs pname breaks sigma-cli's build (pentest.nix); drop when nixpkgs renames it
         ./modules/rustdesk-retag-fix.nix # upstream moved the 1.5.0 tag after nixpkgs hashed it (desktop-apps.nix)
         ./modules/desktop-apps.nix
-        ./modules/osrs.nix # OSRS clients (Bolt/RuneLite, HDOS); osrs.uiScale is set per host
         ./modules/snapx.nix # SnapX (ShareX fork) — on trial next to flameshot; FHS-sandboxed .NET app
         ./modules/cleanroom.nix # webcam blur + DeepFilterNet mic denoise (v4l2loopback + PipeWire client); replaced nvbroadcast + virtual-camera + noise-suppression
         ./modules/peripherals.nix # gaming mice (Piper/ratbagd), RGB (OpenRGB), QMK/VIA keyboards (Vial)
