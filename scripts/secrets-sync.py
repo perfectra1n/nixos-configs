@@ -121,6 +121,10 @@ FISHENV_MANIFEST = [
     # that acts as the signed-in human and can start sessions, so it is per-machine and revocable.
     ("KANBOT_MCP_URL",               "Kanbot MCP",           "field", "mcp_url"),
     ("KANBOT_MCP_BEARER",            "Kanbot MCP",           "field", "mcp_bearer"),
+    # midi — moved 2026-12-09 from a project-local `claude mcp add` in homelab-ops to user-wide.
+    # The URL is vault-backed because its hostname is a private domain (public repo).
+    ("MIDI_MCP_URL",                 "Midi MCP",             "field", "mcp_url"),
+    ("MIDI_MCP_BEARER",              "Midi MCP",             "field", "mcp_bearer"),
     # memini is PLUGIN-ONLY (no manual server in mcp.json): the memini@memini plugin bundles its own
     # MCP server + hooks + skills, all reading config from the SHELL ENV. It wants the base URL WITHOUT
     # /mcp (it re-appends /mcp itself) + MEMINI_API_KEY. Both derive from the one "Memini MCP" item —

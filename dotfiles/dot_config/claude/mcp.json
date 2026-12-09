@@ -54,6 +54,13 @@
         "Authorization": "Bearer ${KANBOT_MCP_BEARER}"
       }
     },
+    "midi": {
+      "type": "http",
+      "url": "${MIDI_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${MIDI_MCP_BEARER}"
+      }
+    },
     "claude-design": {
       "type": "http",
       "url": "https://api.anthropic.com/v1/design/mcp"
