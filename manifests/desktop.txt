@@ -2393,7 +2393,6 @@ either-5.0.3
 either-5.0.3-r2.cabal
 electron-43.8.12
 electron-44.11.5
-electron-45.2.3
 electron-45.4.1
 electron-unwrapped-43.8.12
 electron-unwrapped-44.11.5
@@ -7758,8 +7757,8 @@ tree-sitter-vimdoc-neovim-0.12.6
 trezord.md
 trilium-atvik
 trilium-atvik_fish-completions
-trilium-desktop-0.107.0-ceb43a9
-trilium-desktop-0.107.0-ceb43a9-dependency-list
+trilium-desktop-0.108.0-5c086c1
+trilium-desktop-0.108.0-5c086c1-dependency-list
 trilium-desktop-cmfix
 trilium-desktop-cmfix-wmclass
 trilium-desktop-cmfix-wmclass_fish-completions

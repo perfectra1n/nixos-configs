@@ -36,5 +36,5 @@ nixpkgs = "e713fda5ec9fad59317d86214b1ee646a11896ea"
 sops-nix = "d5abe5e53200ad48254e8e6bd95e6cef94e66577"
 
 # renovate: datasource=git-refs depName=trilium packageName=https://github.com/TriliumNext/Trilium branch=worker-processes
-trilium = "ceb43a9b21282decf12c2fdb5b883ad397848e80"
+trilium = "5c086c1f75ce0b7dd74450c92f830718b400e079"
 
