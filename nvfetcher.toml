@@ -110,5 +110,5 @@ fetch.url = "https://github.com/jkcoxson/netmuxd/releases/download/v$ver/netmuxd
 # installs it as-is (no build, no patchelf) and Renovate lands new releases within hours.
 [mise]
 # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-src.manual = "2026.11.16"
+src.manual = "2026.12.6"
 fetch.url = "https://github.com/jdx/mise/releases/download/v$ver/mise-v$ver-linux-x64-musl"
