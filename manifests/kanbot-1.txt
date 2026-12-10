@@ -1833,8 +1833,8 @@ ministream-0.99.1
 miniz_oxide-0.8.9
 minizip-1.4
 mirrors-list
-mise-2026.11.16
-mise-v2026.11.16-linux-x64-musl
+mise-2026.12.6
+mise-v2026.12.6-linux-x64-musl
 mjolnir.md
 mjpegtools-2.2.1
 mkpasswd-5.6.6

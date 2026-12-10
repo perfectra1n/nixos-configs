@@ -4393,8 +4393,8 @@ minizip-ng-4.2.2
 minizip-ng-compat-4.2.2
 mio-1.2.2
 mirrors-list
-mise-2026.11.16
-mise-v2026.11.16-linux-x64-musl
+mise-2026.12.6
+mise-v2026.12.6-linux-x64-musl
 mitm-cache-0.1.2
 mitm-cache-0.1.2-vendor
 mitm-cache-0.1.2-vendor-staging
