@@ -3197,9 +3197,9 @@ hyprlang-0.6.8
 hyprlock-0.9.7
 hyprlock-0.9.7_fish-completions
 hyprpicker-0.4.8
-hyprshell-4.10.10
-hyprshell-4.10.10_fish-completions
-hyprshell-deps-4.10.10
+hyprshell-4.10.11
+hyprshell-4.10.11_fish-completions
+hyprshell-deps-4.10.11
 hyprtoolkit-0.7.0
 hyprutils-0.14.4
 hyprwayland-scanner-0.4.6

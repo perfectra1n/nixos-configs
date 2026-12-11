@@ -24,7 +24,7 @@ dms-plugin-registry = "4dc3b1ee7f9c68440d7832096d584c87181b89ba"
 home-manager = "5f5abf5eb8de62d954232f3797b5bf4505656b91"
 
 # renovate: datasource=git-refs depName=hyprswitch packageName=https://github.com/h3rmt/hyprswitch branch=hyprshell-release
-hyprswitch = "38659bfe42028972abc51dbe487c9403f53ddd16"
+hyprswitch = "959f3320d09dba48300b4b81309acaadf5b1c317"
 
 # renovate: datasource=git-refs depName=network-indicator packageName=https://github.com/perfectra1n/Network-Indicator branch=reliability-hardening
 network-indicator = "d197967a2cda718ff7a883083b486b20dcc562c4"
