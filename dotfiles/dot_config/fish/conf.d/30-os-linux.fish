@@ -28,9 +28,15 @@ end
 
 
 #Adding GO to my path
-set -Ux GOROOT /usr/local/go
+# GOROOT only for a manual /usr/local/go install: exporting it when that dir is
+# missing breaks every self-locating Go (mise's install fails "cannot find GOROOT").
+# -gx, not -Ux: a universal outlives this file, so also purge the old one.
+set -qU GOROOT; and set -eU GOROOT
+if test -d /usr/local/go
+    set -gx GOROOT /usr/local/go
+    fish_add_path $GOROOT/bin
+end
 set -Ux GOPATH ~/.local/bin
-fish_add_path $GOROOT/bin
 fish_add_path $GOPATH/bin
 
 set -Ux EDITOR vim

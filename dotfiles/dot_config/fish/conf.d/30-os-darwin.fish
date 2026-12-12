@@ -16,9 +16,12 @@ end
 
 
 #Adding GO to my path
-set -Ux GOROOT /opt/homebrew/opt/go/libexec
+set -qU GOROOT; and set -eU GOROOT
+if test -d /opt/homebrew/opt/go/libexec
+    set -gx GOROOT /opt/homebrew/opt/go/libexec
+    fish_add_path $GOROOT/bin
+end
 set -Ux GOPATH ~/.local
-fish_add_path $GOROOT/bin
 fish_add_path $GOPATH/bin
 
 # Adding the Amazon fun stuff for OSX installs
