@@ -50,6 +50,20 @@ in
   # so it can never delete a live PID file during a `switch`.
   systemd.tmpfiles.rules = [ "r /var/lib/nut/*.pid" ];
 
+  # Run the driver in the foreground. The nixpkgs unit is a oneshot `upsdrvctl start`, and
+  # that makes usbhid-ups fork into the background AFTER libusb_init has started its udev
+  # monitor thread. fork() copies only the calling thread, so on SIGTERM the child's
+  # libusb_exit() pthread_join()s a thread it doesn't have and blocks on a futex forever.
+  # Every shutdown then waited out the full 90s stop timeout on upsdrv.service. With -FF
+  # upsdrvctl execs the driver in place (same PID, thread intact), it exits in ~1ms, and
+  # systemd's cgroup SIGTERM is the stop path. The second F keeps the PID file, which
+  # upsd/upsmon expect.
+  systemd.services.upsdrv.serviceConfig = {
+    Type = lib.mkForce "simple";
+    RemainAfterExit = lib.mkForce false;
+    ExecStart = lib.mkForce "${config.power.ups.package}/bin/upsdrvctl -u root -FF start";
+  };
+
   # requiredBy (not wantedBy): if generation somehow fails, upsd/upsmon must not start
   # and then loop on a missing LoadCredential path.
   systemd.services.nut-upsmon-password = {
