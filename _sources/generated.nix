@@ -92,10 +92,10 @@
   };
   sofka = {
     pname = "sofka";
-    version = "0.40.0";
+    version = "0.44.1";
     src = fetchurl {
-      url = "https://github.com/nklmilojevic/sofka/releases/download/v0.40.0/sofka-v0.40.0-x86_64-unknown-linux-gnu.tar.gz";
-      sha256 = "sha256-gmP5gk51t9E66GK6yfV8djcjenL7HJM1E5vE2Lc7jAc=";
+      url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-x86_64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-0jNoxPgIbVR89kGeTrkJ3+rBWtPxqXoaM4ZMoIrPMHs=";
     };
   };
   talosctl = {
