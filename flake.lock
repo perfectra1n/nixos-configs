@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795113274,
-        "narHash": "sha256-46sygOoJYloveycbSld/OgJfon7UfMdrxP6L1mBymZs=",
+        "lastModified": 1796962398,
+        "narHash": "sha256-2asfSD4QgPOx28VCRCLhh65NQ+++RDc4T9v3v6DI5oY=",
         "owner": "h3rmt",
         "repo": "hyprswitch",
-        "rev": "38659bfe42028972abc51dbe487c9403f53ddd16",
+        "rev": "959f3320d09dba48300b4b81309acaadf5b1c317",
         "type": "github"
       },
       "original": {
