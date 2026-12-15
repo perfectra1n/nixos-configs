@@ -194,6 +194,12 @@ truth — this is a hand-maintained summary. "Hosts" uses: **D**=desktop, **L**=
 > alone, `foomatic-db-ppds` 154 MiB, `hplip` 143, `cnijfilter2` 137, `system-config-printer` 134
 > (PyQt5). Trimming means dropping vendors you don't own, not deleting one line.
 
+## iOS device tools — `modules/ios-tools.nix` (graphical: D L)
+
+`libimobiledevice` (idevice* suite) + `libplist` + `ideviceinstaller` + `ifuse` + `libirecovery`
+(recovery/DFU) + `go-ios` (`ios`, iOS 17+ developer tunnel services) + stock `usbmuxd`.
+`pymobiledevice3` deliberately absent: its `pyimg4` dep is marked broken at our pin.
+
 ## Host-only modules
 
 - `modules/laptop.nix` (L): power-profiles-daemon, lid suspend, acpilight, fwupd.
