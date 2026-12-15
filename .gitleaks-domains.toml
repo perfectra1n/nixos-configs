@@ -58,6 +58,9 @@ tags = ["domain", "private-infra"]
     # reason as the rest: it is third-party PROSE carried in by the opencode port, so it
     # reappears on every regeneration until allowlisted.
     '''(?i)https?://([a-z0-9-]+\.)*(ghuntley\.com)(/|$)''',
+    # Fluxer's public desktop update feed (pkgs.fluxer.com) — renovate.json's custom
+    # datasource reads shell.latest_version from it, per upstream's PACKAGING.md.
+    '''(?i)https?://([a-z0-9-]+\.)*(fluxer\.com)(/|$)''',
     '''(?i)https?://([a-z0-9-]+\.)*(cloudflare\.com|opendns\.com|nvidia\.com|phoronix\.com|nordtheme\.com)(/|$)''',
     # reference links in docs/
     '''(?i)https?://([a-z0-9-]+\.)*(stackoverflow\.com|devhints\.io|whatthecommit\.com|math\.utah\.edu|iu\.edu|kwindu\.eu)(/|$)''',

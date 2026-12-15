@@ -175,6 +175,7 @@
         ./modules/rustdesk-retag-fix.nix # upstream moved the 1.5.0 tag after nixpkgs hashed it (desktop-apps.nix)
         ./modules/desktop-apps.nix
         ./modules/snapx.nix # SnapX (ShareX fork) — on trial next to flameshot; FHS-sandboxed .NET app
+        ./modules/fluxer.nix # Fluxer chat client — upstream tarball's app.asar on nixpkgs electron_44
         ./modules/cleanroom.nix # webcam blur + DeepFilterNet mic denoise (v4l2loopback + PipeWire client); replaced nvbroadcast + virtual-camera + noise-suppression
         ./modules/peripherals.nix # gaming mice (Piper/ratbagd), RGB (OpenRGB), QMK/VIA keyboards (Vial)
         ./modules/printing.nix # CUPS + cups-browsed/Avahi discovery + ipp-usb + vendor drivers, and SANE scanning

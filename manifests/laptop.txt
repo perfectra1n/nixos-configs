@@ -2401,6 +2401,7 @@ either-5.0.3
 either-5.0.3-r2.cabal
 electron-43.8.12
 electron-44.11.5
+electron-45.2.3
 electron-45.4.1
 electron-unwrapped-43.8.12
 electron-unwrapped-44.11.5
@@ -2629,6 +2630,8 @@ flite-2.2
 float-cmp-0.9.0
 fluidsynth-2.5.6
 flux-2013-09-20
+fluxer-2026.1213.22759
+fluxer-2026.1213.22759_fish-completions
 fmt-11.2.0
 fmt-12.2.0
 fnv-1.0.7
@@ -7877,8 +7880,8 @@ tree-sitter-vimdoc-neovim-0.12.7
 trezord.md
 trilium-atvik
 trilium-atvik_fish-completions
-trilium-desktop-0.108.0-5c086c1
-trilium-desktop-0.108.0-5c086c1-dependency-list
+trilium-desktop-0.107.0-ceb43a9
+trilium-desktop-0.107.0-ceb43a9-dependency-list
 trilium-desktop-cmfix
 trilium-desktop-cmfix-wmclass
 trilium-desktop-cmfix-wmclass_fish-completions

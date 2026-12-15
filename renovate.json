@@ -8,6 +8,12 @@
   "prConcurrentLimit": 0,
   "mise": { "enabled": false },
   "branchConcurrentLimit": 0,
+  "customDatasources": {
+    "fluxer-desktop": {
+      "defaultRegistryUrlTemplate": "https://pkgs.fluxer.com/desktop/stable/linux/x64/modules.json",
+      "transformTemplates": ["{\"releases\": [{\"version\": shell.latest_version}]}"]
+    }
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -50,6 +56,10 @@
         "fileFilters": ["nvfetcher.toml", "_sources/**", "manifests/**"],
         "executionMode": "branch"
       }
+    },
+    {
+      "matchDatasources": ["custom.fluxer-desktop"],
+      "versioning": "loose"
     }
   ]
 }

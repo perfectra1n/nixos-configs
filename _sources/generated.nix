@@ -23,6 +23,14 @@
       };
     };
   };
+  fluxer = {
+    pname = "fluxer";
+    version = "2026.1213.22759";
+    src = fetchurl {
+      url = "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-stable%402026.1213.22759/Fluxer-2026.1213.22759-linux-x64.tar.gz";
+      sha256 = "sha256-3CxFGXgyiJni8s+GBCTgqR5qg00qMbL4894w+aGPAVs=";
+    };
+  };
   ksops = {
     pname = "ksops";
     version = "4.5.1";

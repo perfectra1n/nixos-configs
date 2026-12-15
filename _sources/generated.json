@@ -25,6 +25,21 @@
         },
         "version": "v0.6.6"
     },
+    "fluxer": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fluxer",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-3CxFGXgyiJni8s+GBCTgqR5qg00qMbL4894w+aGPAVs=",
+            "type": "url",
+            "url": "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-stable%402026.1213.22759/Fluxer-2026.1213.22759-linux-x64.tar.gz"
+        },
+        "version": "2026.1213.22759"
+    },
     "ksops": {
         "cargoLock": null,
         "date": null,
