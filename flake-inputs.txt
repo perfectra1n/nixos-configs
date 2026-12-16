@@ -21,7 +21,7 @@ dms = "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8"
 dms-plugin-registry = "1f3a0a416d63b9387bb15157be1cf8a5eeb21736"
 
 # renovate: datasource=git-refs depName=home-manager packageName=https://github.com/nix-community/home-manager branch=master
-home-manager = "5f5abf5eb8de62d954232f3797b5bf4505656b91"
+home-manager = "e101d9a9c6366e12006d2e540d8491b6396fe568"
 
 # renovate: datasource=git-refs depName=hyprswitch packageName=https://github.com/h3rmt/hyprswitch branch=hyprshell-release
 hyprswitch = "959f3320d09dba48300b4b81309acaadf5b1c317"
