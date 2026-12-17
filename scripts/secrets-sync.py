@@ -125,6 +125,12 @@ FISHENV_MANIFEST = [
     # The URL is vault-backed because its hostname is a private domain (public repo).
     ("MIDI_MCP_URL",                 "Midi MCP",             "field", "mcp_url"),
     ("MIDI_MCP_BEARER",              "Midi MCP",             "field", "mcp_bearer"),
+    # Zoho MCP (mcp.zoho.com, one progressive "Zoho Mail" server per account). The API key lives IN
+    # the URL path (/mcp/<key>/message), so the whole URL is the secret — URL-only like konflate. The
+    # key alone can't touch the mailbox: auth is "Authorize on Demand", i.e. Claude Code runs Zoho
+    # OAuth itself on first use (/mcp → authenticate), stored per-machine in mcpOAuth.
+    ("ZOHO_JON_MCP_URL",             "Zoho Jon MCP",         "field", "mcp_url"),
+    ("ZOHO_HOMENETWORK_MCP_URL",     "Zoho Homenetwork MCP", "field", "mcp_url"),
     # memini is PLUGIN-ONLY (no manual server in mcp.json): the memini@memini plugin bundles its own
     # MCP server + hooks + skills, all reading config from the SHELL ENV. It wants the base URL WITHOUT
     # /mcp (it re-appends /mcp itself) + MEMINI_API_KEY. Both derive from the one "Memini MCP" item —

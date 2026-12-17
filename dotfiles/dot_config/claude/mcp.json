@@ -61,6 +61,14 @@
         "Authorization": "Bearer ${MIDI_MCP_BEARER}"
       }
     },
+    "zoho-jon": {
+      "type": "http",
+      "url": "${ZOHO_JON_MCP_URL}"
+    },
+    "zoho-homenetwork": {
+      "type": "http",
+      "url": "${ZOHO_HOMENETWORK_MCP_URL}"
+    },
     "claude-design": {
       "type": "http",
       "url": "https://api.anthropic.com/v1/design/mcp"

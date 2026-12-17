@@ -9,6 +9,13 @@
       "type": "remote",
       "url": "https://api.anthropic.com/v1/design/mcp"
     },
+    "kanbot": {
+      "headers": {
+        "Authorization": "Bearer {env:KANBOT_MCP_BEARER}"
+      },
+      "type": "remote",
+      "url": "{env:KANBOT_MCP_URL}"
+    },
     "konflate": {
       "type": "remote",
       "url": "{env:KONFLATE_MCP_URL}"
@@ -33,6 +40,17 @@
       },
       "type": "remote",
       "url": "{env:MEMINI_BASE_URL}/mcp"
+    },
+    "midi": {
+      "headers": {
+        "Authorization": "Bearer {env:MIDI_MCP_BEARER}"
+      },
+      "type": "remote",
+      "url": "{env:MIDI_MCP_URL}"
+    },
+    "nextcloud": {
+      "type": "remote",
+      "url": "{env:NEXTCLOUD_MCP_URL}"
     },
     "playwright": {
       "command": [
@@ -65,6 +83,14 @@
       },
       "type": "remote",
       "url": "{env:TRILIUM_PERSONAL_MCP_URL}"
+    },
+    "zoho-homenetwork": {
+      "type": "remote",
+      "url": "{env:ZOHO_HOMENETWORK_MCP_URL}"
+    },
+    "zoho-jon": {
+      "type": "remote",
+      "url": "{env:ZOHO_JON_MCP_URL}"
     }
   },
   "model": "anthropic/claude-opus-5",
