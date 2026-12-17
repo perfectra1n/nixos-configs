@@ -3462,6 +3462,7 @@ uniplate-1.6.13-r1.cabal
 unit--.slice
 unit-console-getty.service-disabled
 unit-dbus.socket
+unit-docker-gc.timer
 unit-docker.socket
 unit-fs.target
 unit-fstrim.timer
@@ -3482,6 +3483,7 @@ unit-prefix-0.5.2
 unit-remote-fs.target
 unit-run-initramfs.mount
 unit-run-wrappers.mount
+unit-script-docker-gc-start
 unit-script-initrd-find-nixos-closure-start
 unit-script-initrd-nixos-activation-start
 unit-script-linger-users-start

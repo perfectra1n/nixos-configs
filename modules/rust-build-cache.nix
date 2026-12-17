@@ -16,12 +16,13 @@
 #   flag. Getting mold back needs the `-Clinker-features=-lld` rustflag, and a global
 #   target.<triple>.rustflags silently REPLACES each project's own build.rustflags (e.g.
 #   `--cfg tokio_unstable`) — too sharp an edge for mold's small win over lld.
-# - a weekly `cargo clean-all` — sccache caps its own dir (SCCACHE_CACHE_SIZE, LRU), but each
-#   repo's target/ still grows until something deletes it.
 # - a scratch root for one-off CARGO_TARGET_DIRs ($CARGO_SCRATCH_TARGETS/<name>). Agent sessions
-#   isolate builds that way, and cargo-clean-all can't see those dirs (it finds projects, not
-#   bare target dirs) — ~630G of them once piled up under ~/.cache on the root disk unnoticed.
+#   isolate builds that way.
+# - a daily sweep of target dirs (prune-cargo-targets, below) — sccache caps its own dir
+#   (SCCACHE_CACHE_SIZE, LRU), but target dirs grow until something deletes them.
 let
+  cfg = config.rustBuildCache;
+
   # $CARGO_HOME/config.toml — the lowest-precedence config file, so any repo's own
   # .cargo/config.toml (or a RUSTC_WRAPPER env, e.g. a devShell) still overrides it.
   cargoConfig = (pkgs.formats.toml { }).generate "cargo-config.toml" {
@@ -31,62 +32,132 @@ let
   home = config.users.users.${username}.home;
   scratchTargets = config.environment.sessionVariables.CARGO_SCRATCH_TARGETS;
 
+  # A target unbuilt this long is deleted whole; it rebuilds mostly from sccache.
+  keepDays = 14;
+
+  # Replaced a weekly `cargo clean-all --keep-days 30`, which logged "Nothing to clean." every
+  # week while the U.2 filled to 99%. Three gaps, each closed here:
+  # - DISCOVERY: clean-all finds projects by Cargo.toml and only looks at their `target/`, so a
+  #   bare CARGO_TARGET_DIR is invisible (310G of agent targets sat in ~/repos, unbuilt since
+  #   October). This keys on cargo's own <profile>/.fingerprint dir instead, under every root.
+  # - AGE: 30 days was too long for the churn. 14, and daily, not weekly.
+  # - BURSTS: one day of agent branch builds wrote 466G of scratch targets, all of it "recent",
+  #   so no age rule can bound it. The scratch root gets a size budget (LRU, like sccache's),
+  #   since every scratch dir is disposable by definition. In-repo targets get no budget: those
+  #   belong to someone's working tree.
   # Whole-dir granularity on purpose: deleting only the old files inside a live target dir
-  # would leave fingerprints pointing at missing artifacts. ~/.cache is swept too, for strays
-  # pointed there by hand — matched by cargo's per-profile .fingerprint dir so uv/pip caches
-  # (which also carry CACHEDIR.TAG) are never candidates.
-  pruneScratchTargets = pkgs.writeShellApplication {
-    name = "prune-scratch-targets";
-    runtimeInputs = [ pkgs.coreutils pkgs.findutils ];
+  # would leave fingerprints pointing at missing artifacts.
+  pruneCargoTargets = pkgs.writeShellApplication {
+    name = "prune-cargo-targets";
+    runtimeInputs = [ pkgs.coreutils pkgs.findutils pkgs.gnused pkgs.gawk ];
     text = ''
-      prune() {
-        [ -d "$1" ] || return 0
-        if [ -z "$(find "$1" -mtime -30 -print -quit)" ]; then
-          echo "removing $1 ($(du -sh "$1" | cut -f1))"
-          rm -rf --one-file-system "$1"
-        fi
+      shopt -s nullglob
+      scratch=${lib.escapeShellArg scratchTargets}
+      roots=(${lib.escapeShellArg "${home}/repos"} ${lib.escapeShellArg "${home}/.cache"} "$scratch")
+      now=$(date +%s)
+      freed=0
+
+      # Last build = newest mtime in the top 4 levels. Every build renames into <profile>/deps
+      # or opens an incremental session, so on all 15 scratch dirs this matched a full-tree
+      # walk exactly, without stat-ing every artifact.
+      built_at() {
+        { find "$1" -maxdepth 4 -printf '%T@\n' 2>/dev/null || true; } | sort -n | tail -n1 | cut -d. -f1
       }
-      for d in ${lib.escapeShellArg scratchTargets}/*/; do prune "$d"; done
-      for d in ${home}/.cache/*/ ${home}/.cache/*/*/; do
-        if [ -d "$d/debug/.fingerprint" ] || [ -d "$d/release/.fingerprint" ]; then prune "$d"; fi
-      done
+
+      # Never fatal: a container build can leave root-owned files this user can't delete, and
+      # one stuck dir must not stop the rest of the sweep.
+      remove() {
+        freed=$({ du -sk "$1" 2>/dev/null || true; } | cut -f1)
+        freed=''${freed:-0}
+        echo "removing $1 ($((freed / 1048576))G, $2)"
+        rm -rf --one-file-system "$1" || echo "  could not remove all of $1"
+      }
+
+      # Every target dir under the roots. Sorting with a trailing slash puts a nested hit
+      # (target/<triple>, a build script's own target in OUT_DIR) right after its parent, where
+      # the awk drops it, so a target is only ever judged whole.
+      targets() {
+        { find "''${roots[@]}" -xdev -mindepth 3 \( -name .git -o -name node_modules \) -prune \
+            -o -type d -name .fingerprint -print -prune 2>/dev/null || true; } \
+          | sed 's#/[^/]*/\.fingerprint$#/#' | LC_ALL=C sort -u \
+          | awk 'p == "" || index($0, p) != 1 { print; p = $0 }' | sed 's#/$##'
+      }
+
+      cutoff=$((now - ${toString keepDays} * 86400))
+      while IFS= read -r t; do
+        for r in "''${roots[@]}"; do
+          if [ "$t" = "$r" ]; then continue 2; fi
+        done
+        # A target dir never holds these. Guards against CARGO_TARGET_DIR pointed at a checkout.
+        if [ -e "$t/Cargo.toml" ] || [ -e "$t/.git" ]; then
+          echo "skipping $t: has Cargo.toml/.git, looks like a source tree"
+          continue
+        fi
+        b=$(built_at "$t")
+        if [ "''${b:-$now}" -lt "$cutoff" ]; then
+          remove "$t" "unbuilt for $(((now - b) / 86400))d"
+        fi
+      done < <(targets)
+
+      # Scratch budget: least recently built first. Anything built in the last day is left
+      # alone even when over budget, since it may be mid-build; the list is sorted, so that
+      # check ends the pass.
+      if [ -d "$scratch" ]; then
+        budget=$((${toString cfg.scratchBudgetGiB} * 1048576))
+        used=$({ du -sk "$scratch" 2>/dev/null || true; } | cut -f1)
+        used=''${used:-0}
+        while read -r b t; do
+          if [ "$used" -le "$budget" ] || [ "$b" -ge $((now - 86400)) ]; then break; fi
+          remove "$t" "scratch over its ${toString cfg.scratchBudgetGiB}G budget"
+          used=$((used - freed))
+        done < <(for t in "$scratch"/*/; do echo "$(built_at "$t") ''${t%/}"; done | sort -n)
+      fi
+
+      # A full disk should show up in this unit's journal, not only as a failed build later.
+      df -h --output=target,used,avail,pcent "''${roots[@]}" 2>/dev/null | awk '!seen[$0]++' || true
     '';
   };
 in
 {
-  # NixOS-level (not home.sessionVariables) so fish sees it — same reason as PKG_CONFIG_PATH in
-  # modules/common.nix. A host with a roomier disk overrides these (see hosts/desktop).
-  environment.sessionVariables.SCCACHE_CACHE_SIZE = lib.mkDefault "30G";
-  environment.sessionVariables.CARGO_SCRATCH_TARGETS = lib.mkDefault "${home}/.cache/cargo-targets";
+  options.rustBuildCache.scratchBudgetGiB = lib.mkOption {
+    type = lib.types.ints.positive;
+    default = 100;
+    description = ''
+      Size ceiling for $CARGO_SCRATCH_TARGETS. The daily sweep deletes the least recently built
+      scratch target dirs until the root is under it.
+    '';
+  };
 
-  home-manager.users.${username} = {
-    # Flake-owned (not chezmoi) because it embeds store paths; ~/.cargo is already in
-    # dotfiles/.chezmoiignore, so the two can't collide.
-    home.file.".cargo/config.toml".source = cargoConfig;
+  config = {
+    # NixOS-level (not home.sessionVariables) so fish sees it — same reason as PKG_CONFIG_PATH in
+    # modules/common.nix. A host with a roomier disk overrides these (see hosts/desktop).
+    environment.sessionVariables.SCCACHE_CACHE_SIZE = lib.mkDefault "30G";
+    environment.sessionVariables.CARGO_SCRATCH_TARGETS = lib.mkDefault "${home}/.cache/cargo-targets";
 
-    home.packages = [ pkgs.sccache ]; # `sccache --show-stats` / `--stop-server`
+    home-manager.users.${username} = {
+      # Flake-owned (not chezmoi) because it embeds store paths; ~/.cargo is already in
+      # dotfiles/.chezmoiignore, so the two can't collide.
+      home.file.".cargo/config.toml".source = cargoConfig;
 
-    # Only projects not built in 30 days — anything active keeps its target/, and a cleaned one
-    # rebuilds mostly from sccache. `cargo clean-all -i` stays the manual, pick-by-hand tool.
-    # config.system.path is the systemPackages env, where modules/common.nix installs it.
-    systemd.user.services.cargo-clean-all = {
-      Unit.Description = "Delete Rust target dirs (~/repos projects + scratch targets) untouched for 30 days";
-      Service = {
-        Type = "oneshot";
-        ExecStart = [
-          "${config.system.path}/bin/cargo-clean-all --yes --keep-days 30 %h/repos"
-          (lib.getExe pruneScratchTargets)
-        ];
-        Nice = 19;
-        IOSchedulingClass = "idle";
+      home.packages = [ pkgs.sccache pruneCargoTargets ]; # `sccache --show-stats`; `prune-cargo-targets` to sweep now
+
+      # `cargo clean-all -i` (modules/common.nix) stays the manual, pick-by-hand tool.
+      systemd.user.services.prune-cargo-targets = {
+        Unit.Description = "Delete stale Rust target dirs and trim scratch targets to budget";
+        Service = {
+          Type = "oneshot";
+          ExecStart = lib.getExe pruneCargoTargets;
+          Nice = 19;
+          IOSchedulingClass = "idle";
+        };
       };
-    };
-    systemd.user.timers.cargo-clean-all = {
-      Timer = {
-        OnCalendar = "weekly";
-        Persistent = true; # catch up after the box was off at the scheduled time
+      systemd.user.timers.prune-cargo-targets = {
+        Timer = {
+          OnCalendar = "daily";
+          Persistent = true; # catch up after the box was off at the scheduled time
+        };
+        Install.WantedBy = [ "timers.target" ];
       };
-      Install.WantedBy = [ "timers.target" ];
     };
   };
 }

@@ -54,17 +54,27 @@ let
       # because the overlay wraps `prev.<pkg>`, and Fluxer isn't in nixpkgs. Drop the flag when
       # that file goes. It has to come BEFORE app.asar: Electron passes argv after the app path
       # to the app untouched.
+      #
+      # FLUXER_DISABLE_DESKTOP_FILE: left alone, a packaged run writes its own
+      # ~/.local/share/applications entry with Exec=process.execPath. Here that's the bare
+      # electron-unwrapped binary, with no app.asar and no env, so the launcher started an
+      # empty Electron and nothing showed up. This is upstream's documented switch for a
+      # package that ships its own entry.
       makeWrapper ${pkgs.electron_44}/bin/electron $out/bin/fluxer \
         --add-flags --disable-features=WaylandWpColorManagerV1 \
         --add-flags $out/share/fluxer/resources/app.asar \
         --set ELECTRON_FORCE_IS_PACKAGED 1 \
+        --set FLUXER_DISABLE_DESKTOP_FILE 1 \
         --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib
       runHook postInstall
     '';
 
     desktopItems = [
       (pkgs.makeDesktopItem {
-        name = "fluxer";
+        # Named after the app_id, not "fluxer": the app finds "the system entry" only by this
+        # exact filename (for xdg-mime fluxer:// registration), and the Wayland app_id →
+        # .desktop lookup that docks/DMS use for icons wants the same name.
+        name = "app.fluxer.FluxerDesktop";
         desktopName = "Fluxer";
         exec = "fluxer %U";
         icon = "fluxer";

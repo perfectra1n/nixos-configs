@@ -171,6 +171,46 @@ in
   # fixed and re-evaluate.
   virtualisation.docker.daemon.settings.features.containerd-snapshotter = false;
 
+  # ── Docker disk hygiene ──
+  # BuildKit sizes its default GC limits off the DISK: on the desktop's 1.8T data-root that was
+  # a 164GiB reserve it never prunes below, so 96G of build cache (88G unreferenced) went
+  # uncollected while the drive hit 99%. Absolute limits instead. The daemon enforces them
+  # itself after builds, the way sccache caps its own dir, so no sweeper is needed.
+  # minFreeSpace makes the cache shrink toward the reserve on a filling disk.
+  virtualisation.docker.daemon.settings.builder.gc = {
+    enabled = true;
+    defaultReservedSpace = "10GB";
+    defaultMaxUsedSpace = "60GB";
+    defaultMinFreeSpace = "100GB";
+  };
+  # Images and anonymous volumes have no such cap, so this unit prunes them weekly. It's a
+  # unit of our own, not virtualisation.docker.autoPrune, because that runs `docker system
+  # prune`, which also deletes STOPPED containers (e.g. a compose dev stack left down for a
+  # while) and so orphans their anonymous volumes, whose data the next prune then deletes.
+  # Neither command here removes a container:
+  # - images: unused by ANY container (stopped ones count as users), and older than 14 days.
+  # - volumes: anonymous only (`volume prune` without -a, Docker ≥ 23). Nothing reattaches an
+  #   orphaned anonymous volume (compose only hands one from the old container to the new one
+  #   on recreate), so they're pure garbage: 399 of them, 124G, had piled up. NAMED volumes
+  #   are untouched; they hold real state (dev databases, model caches) and are a human's call.
+  systemd.services.docker-gc = {
+    description = "Prune old unused Docker images and orphaned anonymous volumes";
+    after = [ "docker.service" ];
+    requires = [ "docker.service" ];
+    path = [ config.virtualisation.docker.package ];
+    script = ''
+      docker image prune --all --force --filter until=336h
+      docker volume prune --force
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      Nice = 19;
+      IOSchedulingClass = "idle";
+    };
+    startAt = "weekly";
+  };
+  systemd.timers.docker-gc.timerConfig.Persistent = true;
+
   # ── overlayfs metacopy off (upstream default; the CachyOS kernel flips it on) ──
   # linuxPackages_cachyos-gcc builds CONFIG_OVERLAY_FS_METACOPY=y,
   # which only sets this parameter's default — vanilla and nixpkgs leave it off. With it

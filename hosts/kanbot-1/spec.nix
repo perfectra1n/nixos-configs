@@ -16,7 +16,7 @@
     ../../modules/git-credentials.nix # sessions push to GitHub/Gitea/Forgejo non-interactively
     ../../modules/docker-credentials.nix # ...and pull/push the private registries
     ../../modules/forge-cli.nix # ...and drive Gitea/Forgejo PRs + threads with gea/fjo
-    ../../modules/rust-build-cache.nix # sccache + weekly target/ sweep — agent worktrees are the worst offenders
+    ../../modules/rust-build-cache.nix # sccache + daily target-dir sweep — agent worktrees are the worst offenders
     ../../modules/oomd.nix # a runaway session build gets its scope killed instead of wedging the box
     # kanbot's evidence_root (config.toml) is on /mnt/main_smb — without the mount, sessions write
     # evidence into an empty local dir that nothing else ever sees.

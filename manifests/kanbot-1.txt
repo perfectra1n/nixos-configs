@@ -395,7 +395,6 @@ cargo-c-0.10.26-vendor
 cargo-c-0.10.26-vendor-staging
 cargo-clean-all-0.6.6
 cargo-clean-all-0.6.6_fish-completions
-cargo-clean-all.timer
 cargo-deps-vendor
 cargo-deps-vendor-staging
 cargo-nextest-0.9.151
@@ -2399,8 +2398,9 @@ prosody.md
 protobuf-33.6
 protobuf-36.2
 protobuf-c-1.5.2
+prune-cargo-targets
+prune-cargo-targets.timer
 prune-libtool-files
-prune-scratch-targets
 ps-procps-4.0.7
 psmisc-23.7
 psmisc-23.7_fish-completions
@@ -3645,6 +3645,7 @@ uniplate-1.6.13-r1.cabal
 unit--.slice
 unit-console-getty.service-disabled
 unit-dbus.socket
+unit-docker-gc.timer
 unit-docker.socket
 unit-fs.target
 unit-fstrim.timer
@@ -3665,6 +3666,7 @@ unit-prefix-0.5.2
 unit-remote-fs.target
 unit-run-initramfs.mount
 unit-run-wrappers.mount
+unit-script-docker-gc-start
 unit-script-initrd-find-nixos-closure-start
 unit-script-initrd-nixos-activation-start
 unit-script-linger-users-start

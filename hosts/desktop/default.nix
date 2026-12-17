@@ -94,6 +94,9 @@
     SCCACHE_CACHE_SIZE = "100G";
     CARGO_SCRATCH_TARGETS = "/fast-u2/cache/cargo-targets";
   };
+  # The scratch root's ceiling. Agent branch builds burst here (466G in one day hit 99% of the
+  # drive); 200G still holds a dozen-odd live branches, and an evicted one rebuilds from sccache.
+  rustBuildCache.scratchBudgetGiB = 200;
 
   # Docker's data-root is on /fast-u2, and never the root NVMe: container volumes (tyrfing's
   # postgres in particular) burst-write hard enough to stall the root disk that also backs

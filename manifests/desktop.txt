@@ -808,7 +808,6 @@ cargo-c-0.10.26-vendor
 cargo-c-0.10.26-vendor-staging
 cargo-clean-all-0.6.6
 cargo-clean-all-0.6.6_fish-completions
-cargo-clean-all.timer
 cargo-deps-vendor
 cargo-deps-vendor-staging
 cargo-nextest-0.9.151
@@ -5427,8 +5426,9 @@ proton-cachyos-11.0.20261015
 proton-ge-bin-GE-Proton11-16
 protontricks-1.15.2
 protontricks-1.15.2_fish-completions
+prune-cargo-targets
+prune-cargo-targets.timer
 prune-libtool-files
-prune-scratch-targets
 ps-procps-4.0.7
 psmisc-23.7
 psmisc-23.7_fish-completions
@@ -7858,6 +7858,7 @@ unit-avahi-daemon.socket
 unit-console-getty.service-disabled
 unit-cups.socket
 unit-dbus.socket
+unit-docker-gc.timer
 unit-docker.socket
 unit-fs.target
 unit-fstrim.timer
@@ -7886,6 +7887,7 @@ unit-run-initramfs.mount
 unit-run-wrappers.mount
 unit-script-cups-post-start
 unit-script-cups-pre-start
+unit-script-docker-gc-start
 unit-script-greetd-pre-start
 unit-script-initrd-find-nixos-closure-start
 unit-script-initrd-nixos-activation-start
