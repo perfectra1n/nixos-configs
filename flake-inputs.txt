@@ -18,7 +18,7 @@ dank-greeter = "a0ca5b3aba2097e3fc3d6b9f5882421cded7eb33"
 dms = "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8"
 
 # renovate: datasource=git-refs depName=dms-plugin-registry packageName=https://github.com/AvengeMedia/dms-plugin-registry branch=master
-dms-plugin-registry = "1f3a0a416d63b9387bb15157be1cf8a5eeb21736"
+dms-plugin-registry = "5454ff2b722977c054766517308e204c7e643402"
 
 # renovate: datasource=git-refs depName=home-manager packageName=https://github.com/nix-community/home-manager branch=master
 home-manager = "5f5abf5eb8de62d954232f3797b5bf4505656b91"
