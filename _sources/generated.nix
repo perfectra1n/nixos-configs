@@ -68,10 +68,10 @@
   };
   mise = {
     pname = "mise";
-    version = "2026.11.16";
+    version = "2026.12.12";
     src = fetchurl {
-      url = "https://github.com/jdx/mise/releases/download/v2026.11.16/mise-v2026.11.16-linux-x64-musl";
-      sha256 = "sha256-T7OeqHC7v66WhYD82iUrtUMwXJsO3/ZFsFly91KZWSQ=";
+      url = "https://github.com/jdx/mise/releases/download/v2026.12.12/mise-v2026.12.12-linux-x64-musl";
+      sha256 = "sha256-exMKeRRAE9Bh5krX/RiBWiYa2Ut47lq0LrdQpdIWDc4=";
     };
   };
   netmuxd = {
