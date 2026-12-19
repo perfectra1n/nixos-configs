@@ -280,7 +280,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST "$MEMINI_MCP_URL" \
 Claude Code plugins (skills, output styles, extra MCP servers, commands — e.g. `superpowers`,
 `code-review`, your own `custom-claude-skills`) need **no new tracked file**: the declarative state
 already lives in `~/.claude/settings.json`, which is chezmoi-managed as
-[`dotfiles/dot_claude/settings.json`](../dotfiles/dot_claude/settings.json).
+[`dotfiles/dot_claude/settings.json.tmpl`](../dotfiles/dot_claude/settings.json.tmpl).
 
 ## Declarative vs. cache — track one, never the other
 
@@ -289,7 +289,7 @@ rebuildable cache full of absolute, machine-specific paths.
 
 | Path | Kind | Track? |
 |------|------|--------|
-| `~/.claude/settings.json` → `enabledPlugins` | **declarative** — which plugins are on | ✅ already tracked (`dot_claude/settings.json`) |
+| `~/.claude/settings.json` → `enabledPlugins` | **declarative** — which plugins are on | ✅ already tracked (`dot_claude/settings.json.tmpl`) |
 | `~/.claude/settings.json` → `extraKnownMarketplaces` | **declarative** — where non-official plugins come from | ✅ same file |
 | `~/.claude/plugins/{cache,data,marketplaces}/` | git clones of the plugins | ❌ rebuilt on demand |
 | `~/.claude/plugins/installed_plugins.json`, `known_marketplaces.json`, `plugin-catalog-cache.json` | install state with absolute paths | ❌ machine-local, regenerated |
@@ -301,7 +301,7 @@ them alone is the default. On a fresh box, `chezmoi apply` writes `settings.json
 ```mermaid
 flowchart LR
     ENABLE["/plugin (enable/disable)<br/>writes ~/.claude/settings.json"] -->|"czadd (chezmoi add)"| SRC
-    SRC["dotfiles/dot_claude/settings.json<br/>(git source)<br/>enabledPlugins + extraKnownMarketplaces"] -->|"git push"| REMOTE["origin (public)"]
+    SRC["dotfiles/dot_claude/settings.json.tmpl<br/>(git source)<br/>enabledPlugins + extraKnownMarketplaces"] -->|"git push"| REMOTE["origin (public)"]
     REMOTE -->|"clone + chezmoi apply on another machine"| LIVE["~/.claude/settings.json"]
     LIVE -->|"next claude launch"| INSTALL["installs plugins<br/>from their marketplace<br/>(cache rebuilt)"]
 ```
@@ -312,10 +312,12 @@ flowchart LR
 # 1. Enable it the normal way — this writes ~/.claude/settings.json:
 #      /plugin        (browse + enable in a claude session), or
 #      claude plugin install <name>@<marketplace>
-# 2. Snapshot the changed file back INTO the chezmoi source (chezmoi does NOT auto-detect):
-czadd ~/.claude/settings.json           # = chezmoi add
+# 2. Copy the change INTO the chezmoi source by hand (chezmoi does NOT auto-detect, and the
+#    source is a template — see Gotchas — so NOT a blanket czadd):
+chezmoi diff ~/.claude/settings.json    # shows what the live file has that the source lacks
+$EDITOR (chezmoi source-path)/dot_claude/settings.json.tmpl
 # 3. Commit + push:
-git add dotfiles/dot_claude/settings.json
+git add dotfiles/dot_claude/settings.json.tmpl
 git commit -m "feat(claude): enable <plugin> plugin"
 ```
 
@@ -329,11 +331,22 @@ disable it (`/plugin`), `czadd`, commit.
   `czadd` snapshots the *whole* file, so it picks up whatever else drifted — and `chezmoi apply`
   elsewhere pushes those too. **Always `chezmoi diff ~/.claude/settings.json` before you apply**, or
   an apply can silently revert e.g. your `model` to whatever the source pins. To capture *only* a
-  plugin change, hand-edit `dotfiles/dot_claude/settings.json` instead of a blanket `czadd`.
+  plugin change, hand-edit `dotfiles/dot_claude/settings.json.tmpl` instead of a blanket `czadd`.
+- **The source is a `.tmpl`, for one value.** The `atvik` marketplace is a git URL on a private
+  host, and private hostnames must not land in this public repo. So that one `url` reads its host
+  from the sops render `/run/secrets/rendered/atvik-gitea-host` (`modules/forge-cli.nix`); a box
+  without the render gets an obviously dead `…-unrendered.invalid` host instead of a failed apply.
+  Two consequences: `chezmoi re-add` SKIPS templates and `czadd` offers to de-template (answer
+  **no**) — hand-edit the `.tmpl` and keep the `atvik` `url` line as is; and every template
+  action must stay INSIDE a JSON string, because `scripts/gen_opencode.py` parses the source as
+  plain JSON.
+- **Auto-update is per marketplace.** Only the official marketplace updates by default; every
+  other one needs `"autoUpdate": true` on its `extraKnownMarketplaces` entry. A plugin that pins
+  a `version` still only updates when that version is bumped.
 - **Directory-source marketplaces need the path to exist.** `extraKnownMarketplaces` records an
   **absolute** local path (e.g. `custom-claude-skills` → a repo under `~/repos/…`). It only resolves
   on a machine where that repo is checked out at the same path. Github-source (official) plugins have
   no such dependency.
-- **Same source-vs-rendered rule as MCP.** Editing `dotfiles/dot_claude/settings.json` does nothing
+- **Same source-vs-rendered rule as MCP.** Editing `dotfiles/dot_claude/settings.json.tmpl` does nothing
   until `chezmoi apply` writes `~/.claude/settings.json`; a running `claude` session reads it at
   launch, so restart to pick up changes.

@@ -33,7 +33,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~")
 
 CLAUDE_MCP = os.path.join(REPO, "dotfiles/dot_config/claude/mcp.json")
-CLAUDE_SETTINGS = os.path.join(REPO, "dotfiles/dot_claude/settings.json")
+# A chezmoi .tmpl, but every template action sits INSIDE a JSON string (the Atvik marketplace
+# host, sops-rendered), so the source still parses as plain JSON here.
+CLAUDE_SETTINGS = os.path.join(REPO, "dotfiles/dot_claude/settings.json.tmpl")
 INSTALLED = os.path.join(HOME, ".claude/plugins/installed_plugins.json")
 OUT = os.path.join(REPO, "dotfiles/dot_config/opencode")
 

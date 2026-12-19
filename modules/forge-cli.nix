@@ -61,6 +61,15 @@ lib.mkIf declareSecret {
     ];
   };
 
+  # The Atvik Gitea's bare hostname, for chezmoi's dot_claude/settings.json.tmpl: the `atvik`
+  # plugin marketplace is a git URL on that host, and the host must not sit in the public repo.
+  sops.templates."atvik-gitea-host" = {
+    owner = username;
+    mode = "0400";
+    path = "/run/secrets/rendered/atvik-gitea-host"; # pinned: the settings.json template reads it
+    content = ph "git/atvik_gitea_host";
+  };
+
   # Each Forgejo is listed under BOTH its hostnames: the CLI resolves the host from the git
   # remote, and remotes use either name.
   sops.templates."fjo-hosts" = {

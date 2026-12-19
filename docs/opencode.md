@@ -34,7 +34,7 @@ The split falls on **stable vs. volatile**, which is the whole reason there are 
 flowchart TD
     subgraph src["git · tracked + reviewable"]
         MCP["dotfiles/dot_config/claude/mcp.json"]
-        SET["dotfiles/dot_claude/settings.json<br/>enabledPlugins + extraKnownMarketplaces"]
+        SET["dotfiles/dot_claude/settings.json.tmpl<br/>enabledPlugins + extraKnownMarketplaces"]
         GEN["scripts/gen_opencode.py"]
         OUT["dotfiles/dot_config/opencode/<br/>opencode.json · agent/ · command/ · claude-hooks.json"]
         BR["dotfiles/dot_config/opencode/plugin/<br/>claude-hooks-bridge.ts (hand-written)"]
