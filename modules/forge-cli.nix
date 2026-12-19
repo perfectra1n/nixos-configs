@@ -53,6 +53,9 @@ lib.mkIf declareSecret {
       (hostBlock "git/main_gitea_host" "perf3ct" "git/main_gitea_token")
       (hostBlock "git/atvik_gitea_host" "perfectra1n" "git/atvik_gitea_token")
       (hostBlock "git/duck_gitea_host" "perfectra1n" "git/duck_gitea_token")
+      # gea speaks Forgejo too, and shepherd-ci drives CI through it. Without this block a
+      # `gea auth login` there replaces the read-only symlink with a plaintext file.
+      (hostBlock "git/duck_forgejo_host" "perfectra1n" "git/duck_forgejo_token")
     ];
   };
 
