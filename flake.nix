@@ -332,6 +332,13 @@
             runtimeInputs = with pkgs; [ nix gnused gawk ];
             text = builtins.readFile ./scripts/sync-mise-pins.sh;
           };
+          # Djinn's pin (djinn-pin.json) can't ride Renovate — private repo, secret forge host —
+          # so this is its bumper, run locally where the sops-rendered host + git creds exist.
+          bump-djinn = pkgs.writeShellApplication {
+            name = "bump-djinn";
+            runtimeInputs = with pkgs; [ git jq gawk gnugrep coreutils ];
+            text = builtins.readFile ./scripts/bump-djinn.sh;
+          };
           # The commit/push tail four mise tasks used to repeat verbatim. Here rather than as a
           # loose script so it gets the same shellcheck gate as the others.
           commit-push = pkgs.writeShellApplication {

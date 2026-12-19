@@ -116,6 +116,11 @@ refills hashes. Static Go binaries (`kubectl`, `talosctl`) are installed as-is v
 `mkBin` helper in `modules/common.nix`. **After editing `nvfetcher.toml` you must run `nvfetcher` and
 `git add _sources/generated.nix`** or the new pin is invisible / breaks eval.
 
+One pin sits outside both nvfetcher and Renovate: the Djinn DMS plugin (`djinn-pin.json`, read by
+`modules/dms-djinn.nix`). It is a private repo on a forge whose hostname is a secret, so public CI
+can neither reach nor name it — `nix run .#bump-djinn` (also run by `mise run bump`) looks up the
+newest release tag locally, through the sops-rendered host and your git credentials.
+
 ## CI-green on a fresh checkout
 
 Eval must never hard-require a decrypted secret or a real machine: not-yet-installed

@@ -8,7 +8,7 @@
     "pr": "",
     "sessionUrl": false
   },
-  "model": "opus",
+  "model": "claude-fable-5-2[1m]",
   "statusLine": {
     "type": "command",
     "command": "node \"$HOME/.claude/lupina/statusline.ts\""
@@ -58,13 +58,15 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-for-legal"
-      }
+      },
+      "autoUpdate": true
     },
     "lupina": {
       "source": {
         "source": "github",
         "repo": "AtvikSecurity/lupina"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "high",

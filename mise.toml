@@ -406,10 +406,12 @@ sudo nix store optimise
 '''
 
 [tasks.bump]
-description = "Update + relock flake inputs, then dry-build every host"
+description = "Update + relock flake inputs + the Djinn plugin pin, then dry-build every host"
 run = '''
 set -eu
 nix flake update
+# The one pin Renovate can't see (private repo, secret forge host) — see scripts/bump-djinn.sh.
+nix run .#bump-djinn
 mise run verify
 '''
 

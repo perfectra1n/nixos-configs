@@ -1,6 +1,6 @@
 ---
 name: shepherd-ci
-description: Use to drive a branch's CI/CD to fully green on ANY git forge — GitHub, Gitea, GitLab, or a self-hosted/remote forge. Watches the pipeline, pulls failed job logs, fixes the root cause (even outside the change's original scope), validates locally by mirroring what CI runs, commits and pushes, then re-checks — looping until every check passes. Trigger whenever the user says "get CI green", "fix the failing pipeline/build/checks", "shepherd CI", "make the actions pass", "why is CI red", or points at a red pipeline on Gitea/GitLab/GitHub. Forge-agnostic: detects the forge from the git remote and uses gh / tea / glab or the commit-status API automatically. Never force-pushes, never merges.
+description: Use to drive a branch's CI/CD to fully green on ANY git forge — GitHub, Gitea, GitLab, or a self-hosted/remote forge. Watches the pipeline, pulls failed job logs, fixes the root cause (even outside the change's original scope), validates locally by mirroring what CI runs, commits and pushes, then re-checks — looping until every check passes. Trigger whenever the user says "get CI green", "fix the failing pipeline/build/checks", "shepherd CI", "make the actions pass", "why is CI red", or points at a red pipeline on Gitea/GitLab/GitHub. Forge-agnostic: detects the forge from the git remote and uses gh / gea / glab or the commit-status API automatically. Never force-pushes, never merges.
 ---
 
 # Shepherd CI
@@ -10,7 +10,7 @@ Babysit a branch's CI to green on whatever forge it lives on. Each cycle:
 to **50 iterations**.
 
 Unlike a GitHub-only helper, this skill starts by *detecting the forge* from the
-git remote and speaks to it through the right adapter (`gh`, `tea`, `glab`, or the
+git remote and speaks to it through the right adapter (`gh`, `gea`, `glab`, or the
 universal commit-status API). Everything downstream — the loop, the local
 validation, the safety rules — is the same regardless of forge. Your job is the
 debugging, not the plumbing; the bundled `scripts/ci-status.sh` normalizes every
@@ -41,7 +41,8 @@ the user explicitly asks — same as `shepherd-pr`, shepherding ≠ landing.
   that host should be authenticated:
   - **GitHub** → `gh auth status` green (also covers GitHub Enterprise hosts `gh`
     is logged into).
-  - **Gitea** → the host appears in `tea logins list`.
+  - **Gitea / Forgejo** → the host appears in `gea auth status` (use `gea`, never
+    `tea` or `fjo`).
   - **GitLab** → `glab auth status` green.
   - **Any other forge** → a token in the environment (`GITEA_TOKEN`, `GH_TOKEN`,
     `FORGE_TOKEN`, …) so the commit-status API fallback can read state.
@@ -83,8 +84,8 @@ Record `head:`, `branch:`, and the failing set so you can detect no-progress lat
 The assess output prints the exact log command for your forge. Use it:
 
 - **GitHub**: `gh run view <id> --log-failed`
-- **Gitea**: `tea actions runs view <id> --jobs --remote origin` to find the
-  failed job, then `tea actions runs logs <id> --job <job-id> --remote origin`
+- **Gitea / Forgejo**: `gea ci logs <branch|PR>` prints the failed jobs' logs
+  directly; for one job, `gea run view <id>` then `gea run logs <id> --job <job>`
 - **GitLab**: `glab ci view` then `glab ci trace <job>` (or `glab ci trace` for
   the running/last job)
 - **Fallback**: open the `target_url` the commit-status API printed for the
@@ -107,8 +108,8 @@ rather than pushing a band-aid.
 
 If the failure is a flaky/infra issue (a runner died, a network blip, a transient
 timeout with no code cause), don't invent a code change — re-run the job
-(`gh run rerun <id> --failed`, `tea actions runs list` + re-trigger, `glab ci
-retry`) and treat it as a `PENDING` wait. Only conclude "flake" from evidence in
+(`gh run rerun <id> --failed`, `gea run rerun <id> --failed` (or `--job <job>`),
+`glab ci retry`) and treat it as a `PENDING` wait. Only conclude "flake" from evidence in
 the log, not convenience.
 
 ### Step 4 — Validate locally BEFORE pushing (mirror what CI runs)

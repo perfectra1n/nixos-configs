@@ -33,9 +33,36 @@ local DIRS = { "l", "r", "u", "d" }
 -- to grey and over-brightening — but only in fullscreen. Desktop HDR stays on.
 hl.config({ render = { cm_auto_hdr = 0 } })
 
--- NOTE: do NOT add static workspace→monitor rules — the per-monitor workspace binds below
--- namespace workspaces by monitor id (id 0 -> ws 1-10, id 1 -> ws 11-20). Static rules fight
--- that scheme; the primary monitor earns id 0 by being on the lowest-numbered connected port.
+-- Per-monitor workspace namespaces are keyed by a panel's POSITION IN nix.monitors (slot 0 ->
+-- ws 1-10, slot 1 -> ws 11-20), never by Hyprland's monitor id. The id was the old key and it
+-- isn't stable: on the dual-GPU desktop a cold boot handed out ids 1 and 2 (0 went to a probed
+-- connector that didn't survive), with the KTC on the lower port, so the Alienware owned 21-29
+-- and booted onto plain ws 1 or 2 — outside its own namespace until Super+1 dragged it home.
+-- Slots come from the flake's list order, which no probe order can renumber.
+local function monitor_slot(mon)
+    if not mon then return 0 end
+    local named = 0
+    for i, m in ipairs(monitors) do
+        if m.output ~= "" then
+            named = named + 1
+            if m.output == mon.name or m.output == "desc:" .. (mon.description or "") then
+                return i - 1
+            end
+        end
+    end
+    -- A panel nix.monitors doesn't name (hotplugged projector, the laptop's catch-all ""):
+    -- park it past the named slots so it can't collide with one of them.
+    return named + mon.id
+end
+
+-- Each named panel boots onto slot*10+1, the same ws its Super+1 resolves to. These rules are
+-- consistent with the binds because both derive from the same slot; without them Hyprland
+-- assigns boot workspaces 1, 2, … in connector order and Super+1 has to fix it up each login.
+for i, m in ipairs(monitors) do
+    if m.output ~= "" then
+        hl.workspace_rule({ workspace = tostring((i - 1) * 10 + 1), monitor = m.output, default = true })
+    end
+end
 -- The "focus the primary at login" hook lives in nix.monitors, where it can name the panel by
 -- `desc:` — a monitor identity is host-specific and has no business in this host-agnostic file.
 
@@ -220,12 +247,11 @@ hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "a
 -- In-process they're also instant: no hyprctl/jq round-trip per step. Bind callbacks run on the
 -- compositor event loop, so everything here stays non-blocking (no io.popen / sleeps).
 
--- Per-monitor workspaces (was hyprsome): monitor id N owns workspaces N*10+1 … N*10+9, so
--- Super+3 means "workspace 3 of THIS monitor". Same numbering hyprsome used, so existing
--- muscle memory and any workspace-numbered window rules carry over.
+-- Per-monitor workspaces (was hyprsome): the panel in slot N (see monitor_slot) owns workspaces
+-- N*10+1 … N*10+9, so Super+3 means "workspace 3 of THIS monitor". Same numbering hyprsome used,
+-- so existing muscle memory and any workspace-numbered window rules carry over.
 local function monitor_ws(n)
-    local mon = hl.get_active_monitor()
-    return tostring((mon and mon.id or 0) * 10 + n)
+    return tostring(monitor_slot(hl.get_active_monitor()) * 10 + n)
 end
 
 -- stack_push(dir) — make Super+Alt+arrow merge in BOTH directions. Plain group-aware move only

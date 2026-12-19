@@ -12,8 +12,11 @@
 # below; the forge host is read at runtime from a render, never baked into the store.
 #
 # INTEGRITY: the tag is fetched, then refused unless it peels to `rev` — git's content addressing
-# makes that as strong as a flake.lock pin. Bump by hand: set tag + rev (`git ls-remote <repo>
-# refs/tags/<tag>^{}`, or the plain ref for a lightweight tag) and switch.
+# makes that as strong as a flake.lock pin.
+#
+# VERSIONING: the pin is data in ../djinn-pin.json, bumped by `nix run .#bump-djinn` (also run by
+# `mise run bump`), then switch. Not Renovate like the other pins: it runs in public CI and can
+# neither reach nor name the forge — see scripts/bump-djinn.sh.
 #
 # INSTALL PATH: ~/.config/dms/plugins/djinn, a symlink to a per-rev copy under
 # ~/.local/share/dms-djinn — DMS's own user-plugin dir (where its plugin browser installs too),
@@ -30,11 +33,8 @@
 # leak gate backstops both). Other hosts: set it once in DMS Settings → Plugins → Djinn.
 # Sign-in tokens land in ~/.local/state/dms, which nothing here manages.
 let
-  djinn = {
-    repo = "aaldebs99/Djinn"; # owner/repo only — the host is a secret
-    tag = "0.8.2";
-    rev = "ce6fe29a5536e017aa0afd6c7bbf808292e6bcf4";
-  };
+  # { repo, tag, rev } — repo is owner/repo only, the host is a secret.
+  djinn = lib.importJSON ../djinn-pin.json;
 
   # COUPLING: reuses the git/duck_forgejo_* placeholders git-credentials.nix declares, so it rides
   # the same gate (as forge-cli.nix does). Both hostnames are tried, in order: the creds have been

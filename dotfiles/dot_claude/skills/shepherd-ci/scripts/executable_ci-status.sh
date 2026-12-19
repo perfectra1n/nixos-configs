@@ -23,7 +23,7 @@
 # Exit code mirrors the verdict class only loosely; parse the VERDICT line, not $?.
 #
 # Adapters are best-effort and degrade gracefully: if the forge's native CLI
-# (gh/tea/glab) is missing or unauthenticated, the script falls back to the
+# (gh/gea/glab) is missing or unauthenticated, the script falls back to the
 # universal commit-status API when a token is discoverable, else UNKNOWN.
 
 set -uo pipefail
@@ -110,7 +110,7 @@ REPO="${SLUG#*/}"
 # detect forge
 # ---------------------------------------------------------------------------
 # github.com or a GitHub Enterprise host gh is authenticated against -> github
-# host listed in `tea logins` -> gitea
+# host gea is logged in to (`gea auth status`) -> gitea (Gitea and Forgejo)
 # host contains gitlab, or glab knows it -> gitlab
 # else unknown (universal commit-status fallback if a token exists)
 FORGE="unknown"
@@ -119,8 +119,10 @@ case "$HOST" in
   gitlab.com|*.gitlab.*|gitlab.*) FORGE="gitlab" ;;
 esac
 
-if [ "$FORGE" = "unknown" ] && have tea; then
-  if tea logins list 2>/dev/null | grep -qiF "$HOST"; then
+if [ "$FORGE" = "unknown" ] && have gea; then
+  # Match the host as a whole first token: `gea auth status` prints one
+  # "<host> (<url>)" header line per login.
+  if gea auth status 2>/dev/null | awk '{print $1}' | grep -qxF "$HOST"; then
     FORGE="gitea"
   fi
 fi
@@ -189,67 +191,49 @@ adapter_github() {
 }
 
 adapter_gitea() {
-  if ! have tea; then err "tea not installed"; return 3; fi
+  if ! have gea; then err "gea not installed"; return 3; fi
 
-  # This tea/Gitea version's JSON has no commit-SHA field and reports every
-  # finished run's `status` as "completed" (no success/failure conclusion). The
-  # real conclusion is only reachable via the server-side `--status` filter, and
-  # an empty result prints plaintext (not "[]"). So: anchor to the newest run id
-  # on the branch, then ask the server which recent runs failed / are pending /
-  # succeeded. WINDOW covers the several runs a single push fans out into.
-  local WINDOW=8
-  # tea_runs <extra-args...> -> prints a JSON array ("[]" if tea returned no JSON)
-  tea_runs() {
-    local out
-    out="$(tea actions runs list --branch "$BRANCH" --remote origin --limit 40 \
-             --output json "$@" 2>/dev/null || true)"
-    case "$out" in
-      \[*|\{*) printf '%s' "$out" ;;
-      *)       printf '[]' ;;
-    esac
-  }
-  # newest run id on the branch (across all statuses)
-  local latest_id
-  latest_id="$(tea_runs | jq -r '(if type=="array" then . else (.workflowRuns // .runs // []) end) | (.[0].id // .[0].index // 0) | tonumber? // 0' 2>/dev/null)"
-  latest_id="${latest_id:-0}"
-  if [ "$latest_id" -eq 0 ]; then return 2; fi
-  local floor=$(( latest_id > WINDOW ? latest_id - WINDOW : 0 ))
+  # `gea ci status <target>` resolves the target (a branch, or a PR number) to
+  # its head commit and lists the newest run of each workflow for THAT commit,
+  # pull_request runs included, with a real conclusion per run. (tea could do
+  # neither: its JSON had no commit SHA and every finished run read
+  # "completed".) gea exits 1 on a failed run and 8 while one is running, so
+  # read the JSON, not $?.
+  local target="${REF:-$BRANCH}" runs
+  runs="$(gea ci status "$target" --json id,status,conclusion,path 2>/dev/null || true)"
+  case "$runs" in
+    \[*) ;;
+    *) err "gea ci status returned no JSON for $target"; return 3 ;;
+  esac
+  if [ "$(jq 'length' <<<"$runs")" -eq 0 ]; then return 2; fi
 
-  # runs of a given conclusion whose id is within [floor, latest_id]
-  gitea_pick() {  # $1=status filter
-    tea_runs --status "$1" | jq -r --argjson f "$floor" '
-      (if type=="array" then . else (.workflowRuns // .runs // []) end)[]
-      | ((.id // .index // 0) | tonumber? // 0) as $i
-      | select($i >= $f)
-      | "\(.id // .index)\t\(.workflow // .name // .displayTitle // "run")"' 2>/dev/null || true
+  # "<id>\t<workflow file>" for runs matching a jq predicate
+  gitea_pick() {
+    jq -r ".[] | select($1) | \"\(.id)\t\(.path | sub(\"@.*\$\"; \"\"))\"" <<<"$runs"
   }
 
   local failing pending
-  failing="$(gitea_pick failure)"
+  failing="$(gitea_pick '.status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled")')"
   if [ -n "$failing" ]; then
-    say "FAILING runs (id  title):"
+    say "FAILING runs (id  workflow):"
     printf '%s\n' "$failing" | sed 's/^/  /'
     say ""
-    say "Fetch logs:  tea actions runs logs <id> --remote origin   (add --job <id> to scope)"
-    say "View jobs:   tea actions runs view <id> --jobs --remote origin"
+    say "Fetch logs:  gea ci logs $target          (failed jobs only)"
+    say "View jobs:   gea run view <id>   ·   gea run logs <id> --job <job>"
     local names; names="$(printf '%s' "$failing" | cut -f2 | paste -sd, -)"
     local n;     n="$(printf '%s\n' "$failing" | grep -c .)"
     say "VERDICT: FAILING count=$n $names"
     return 0
   fi
-  pending="$( { gitea_pick pending; gitea_pick queued; gitea_pick in_progress; } | sort -u)"
+  pending="$(gitea_pick '.status != "completed"')"
   if [ -n "$pending" ]; then
     local n; n="$(printf '%s\n' "$pending" | grep -c .)"
-    say "PENDING runs (id  title):"; printf '%s\n' "$pending" | sed 's/^/  /'
+    say "PENDING runs (id  workflow):"; printf '%s\n' "$pending" | sed 's/^/  /'
     say "VERDICT: PENDING count=$n"
     return 0
   fi
-  # newest run is neither failing nor pending -> the branch head is green.
-  if [ -n "$(gitea_pick success)" ]; then
-    say "VERDICT: GREEN"
-    return 0
-  fi
-  return 2
+  say "VERDICT: GREEN"
+  return 0
 }
 
 adapter_gitlab() {
@@ -287,7 +271,11 @@ adapter_commit_status() {
   # Gitea/GitHub-style API bases + endpoints.
   case "$FORGE" in
     gitea)
-      token="${GITEA_TOKEN:-${TEA_TOKEN:-}}"
+      token="${GITEA_TOKEN:-}"
+      # gea's documented scripting interface for its stored per-host token.
+      if [ -z "$token" ] && have gea; then
+        token="$(gea auth token --host "$HOST" 2>/dev/null || true)"
+      fi
       base="https://$HOST/api/v1"
       path="/repos/$OWNER/$REPO/commits/$HEAD_SHA/status"
       ;;

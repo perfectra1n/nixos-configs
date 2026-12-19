@@ -178,14 +178,11 @@
     # Strings come from the `description` field of `hyprctl monitors all`; re-check only when a
     # panel is actually replaced — re-cabling and port swaps no longer matter.
     #
-    # The per-monitor workspace binds still care about ports: hyprland.lua namespaces workspaces
-    # by Hyprland monitor *id* (id 0 -> ws 1-10, id 1 -> ws 11-20; the old hyprsome scheme), and
-    # at COLD BOOT ids follow DRM connector order, so the lowest-numbered CONNECTED port wins id 0.
-    # Keep the Alienware on the lower of the two good nvidia DPs so it stays id 0 = the primary
-    # workspace set and new windows/games default to it
-    # instead of the portrait KTC. NOTE: the old Dell would NOT link on the 5090's remaining DP
-    # (DP-6 — dead/marginal); never retested with the KTC. Live hotplug can assign ids out of
-    # connector order — only a cold boot is canonical.
+    # LIST ORDER IS LOAD-BEARING: hyprland.lua namespaces workspaces by a panel's position in
+    # this list (1st -> ws 1-10, 2nd -> ws 11-20; the old hyprsome scheme) and boots each panel
+    # onto its slot's ws 1. It used to key off Hyprland's monitor *id*, which follows connector
+    # probe order and handed the Alienware ids 0, then 2 (ws 21-29) — so ports no longer matter.
+    # Keep the Alienware first so it stays the primary workspace set.
     #
     # Alienware scale 1.5: at scale 1 a 31.5" 4K panel renders the full 3840x2160 logically,
     # so the UI (incl. DMS) is microscopic — DMS honours the Hyprland scale, the scale was
