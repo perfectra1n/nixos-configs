@@ -49,7 +49,9 @@ lib.mkIf declareSecret {
     owner = username;
     mode = "0400";
     path = "/run/secrets/rendered/gea-hosts.toml"; # pinned so the chezmoi symlink is stable
-    content = hostsToml "git/main_gitea_host" [
+    # Active = the duck Forgejo: it is what the live file had drifted to, so restoring the
+    # read-only symlink doesn't silently change which host a bare `gea` talks to.
+    content = hostsToml "git/duck_forgejo_host" [
       (hostBlock "git/main_gitea_host" "perf3ct" "git/main_gitea_token")
       (hostBlock "git/atvik_gitea_host" "perfectra1n" "git/atvik_gitea_token")
       (hostBlock "git/duck_gitea_host" "perfectra1n" "git/duck_gitea_token")
