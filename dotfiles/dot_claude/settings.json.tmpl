@@ -67,6 +67,13 @@
         "repo": "AtvikSecurity/lupina"
       },
       "autoUpdate": true
+    },
+    "atvik": {
+      "source": {
+        "source": "git",
+        "url": "https://{{ $h := `/run/secrets/rendered/atvik-gitea-host` }}{{ if stat $h }}{{ include $h | trim }}{{ else }}atvik-gitea-host-unrendered.invalid{{ end }}/AtvikSecurity/claude-extensions.git"
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "high",
