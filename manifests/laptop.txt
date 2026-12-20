@@ -464,6 +464,7 @@ attoparsec-aeson-2.2.2.0
 attoparsec-aeson-2.2.2.0-r1.cabal
 attr-2.6.0
 attr-2.6.0_fish-completions
+atvik-gitea-host
 audiofile-0.3.6
 audit-4.2.1
 auditable-cargo-1.99.1
