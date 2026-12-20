@@ -33,7 +33,7 @@ network-indicator = "d197967a2cda718ff7a883083b486b20dcc562c4"
 nixpkgs = "a349d4b3ce421fa2a68b233bf13609665ebf0884"
 
 # renovate: datasource=git-refs depName=sops-nix packageName=https://github.com/Mic92/sops-nix branch=master
-sops-nix = "c60841d57ffe90c58b845298e873b63cca15afdd"
+sops-nix = "031cadb3ecf121a36c6808fd920bc7475e4215e7"
 
 # renovate: datasource=git-refs depName=trilium packageName=https://github.com/TriliumNext/Trilium branch=worker-processes
 trilium = "ceb43a9b21282decf12c2fdb5b883ad397848e80"
