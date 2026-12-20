@@ -2250,6 +2250,7 @@ displaydoc-0.2.5
 displaydoc-0.2.6
 dissimilar-1.0.11
 distributive-0.6.3
+djinn-authorized_keys
 djinn-forge-hosts
 djinn-server-url
 djot-0.1.4.2
