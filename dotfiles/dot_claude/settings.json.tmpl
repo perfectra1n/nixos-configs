@@ -25,21 +25,15 @@
     "feature-dev@claude-plugins-official": true,
     "ralph-loop@claude-plugins-official": true,
     "datadog@claude-plugins-official": true,
-    "custom-claude-skills@custom-claude-skills": true,
     "memini@memini": true,
     "impeccable@impeccable": true,
     "pr-review-toolkit@claude-plugins-official": true,
     "atvik@atvik": true,
     "lupina@lupina": true,
-    "forge-shepherd@atvik": true
+    "forge-shepherd@atvik": true,
+    "custom-claude-skills@custom-claude-skills": true
   },
   "extraKnownMarketplaces": {
-    "custom-claude-skills": {
-      "source": {
-        "source": "directory",
-        "path": "/home/perf3ct/repos/custom-claude-skills"
-      }
-    },
     "memini": {
       "source": {
         "source": "github",
@@ -72,6 +66,13 @@
       "source": {
         "source": "git",
         "url": "https://{{ $h := `/run/secrets/rendered/atvik-gitea-host` }}{{ if stat $h }}{{ include $h | trim }}{{ else }}atvik-gitea-host-unrendered.invalid{{ end }}/AtvikSecurity/claude-extensions.git"
+      },
+      "autoUpdate": true
+    },
+    "custom-claude-skills": {
+      "source": {
+        "source": "git",
+        "url": "https://{{ $g := `/run/secrets/git/main_gitea_host` }}{{ if stat $g }}{{ include $g | trim }}{{ else }}main-gitea-host-unrendered.invalid{{ end }}/perf3ct/custom-claude-skills.git"
       },
       "autoUpdate": true
     }

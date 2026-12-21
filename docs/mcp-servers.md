@@ -332,19 +332,22 @@ disable it (`/plugin`), `czadd`, commit.
   elsewhere pushes those too. **Always `chezmoi diff ~/.claude/settings.json` before you apply**, or
   an apply can silently revert e.g. your `model` to whatever the source pins. To capture *only* a
   plugin change, hand-edit `dotfiles/dot_claude/settings.json.tmpl` instead of a blanket `czadd`.
-- **The source is a `.tmpl`, for one value.** The `atvik` marketplace is a git URL on a private
-  host, and private hostnames must not land in this public repo. So that one `url` reads its host
-  from the sops render `/run/secrets/rendered/atvik-gitea-host` (`modules/forge-cli.nix`); a box
+- **The source is a `.tmpl`, for two hostnames.** The `atvik` and `custom-claude-skills`
+  marketplaces are git URLs on private hosts, and private hostnames must not land in this public
+  repo. So each `url` reads its host from sops: `atvik` from the render
+  `/run/secrets/rendered/atvik-gitea-host` (`modules/forge-cli.nix`), `custom-claude-skills` from
+  the secret `/run/secrets/git/main_gitea_host` (`modules/git-credentials.nix`); a box
   without the render gets an obviously dead `…-unrendered.invalid` host instead of a failed apply.
   Two consequences: `chezmoi re-add` SKIPS templates and `czadd` offers to de-template (answer
-  **no**) — hand-edit the `.tmpl` and keep the `atvik` `url` line as is; and every template
+  **no**) — hand-edit the `.tmpl` and keep those two `url` lines as they are; and every template
   action must stay INSIDE a JSON string, because `scripts/gen_opencode.py` parses the source as
   plain JSON.
 - **Auto-update is per marketplace.** Only the official marketplace updates by default; every
   other one needs `"autoUpdate": true` on its `extraKnownMarketplaces` entry. A plugin that pins
   a `version` still only updates when that version is bumped.
 - **Directory-source marketplaces need the path to exist.** `extraKnownMarketplaces` records an
-  **absolute** local path (e.g. `custom-claude-skills` → a repo under `~/repos/…`). It only resolves
+  **absolute** local path (a repo under `~/repos/…`). None is configured now —
+  `custom-claude-skills` moved to its git remote so it auto-updates — but one would only resolve
   on a machine where that repo is checked out at the same path. Github-source (official) plugins have
   no such dependency.
 - **Same source-vs-rendered rule as MCP.** Editing `dotfiles/dot_claude/settings.json.tmpl` does nothing
