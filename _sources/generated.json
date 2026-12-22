@@ -34,11 +34,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-3CxFGXgyiJni8s+GBCTgqR5qg00qMbL4894w+aGPAVs=",
+            "sha256": "sha256-0NWY0wdVBRSSCrrUp5Rgw5S6xWr+82934mtepyoy4LY=",
             "type": "url",
-            "url": "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-stable%402026.1213.22759/Fluxer-2026.1213.22759-linux-x64.tar.gz"
+            "url": "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-stable%402026.1221.210856/Fluxer-2026.1221.210856-linux-x64.tar.gz"
         },
-        "version": "2026.1213.22759"
+        "version": "2026.1221.210856"
     },
     "ksops": {
         "cargoLock": null,
