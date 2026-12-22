@@ -123,5 +123,5 @@ fetch.url = "https://github.com/jdx/mise/releases/download/v$ver/mise-v$ver-linu
 # renovate.json reads exactly that, so a bump can never land on an asset-less tag.
 [fluxer]
 # renovate: datasource=custom.fluxer-desktop depName=fluxer extractVersion=^(?<version>.+)$
-src.manual = "2026.1213.22759"
+src.manual = "2026.1221.210856"
 fetch.url = "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-stable%40$ver/Fluxer-$ver-linux-x64.tar.gz"
