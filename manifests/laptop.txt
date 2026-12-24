@@ -2274,9 +2274,9 @@ dms-idle-inhibit-watchdog
 dms-plugin-hyprlandSubmapIndicator-1.1.0
 dms-plugin-linuxWallpaperEngine-1.2.1
 dms-plugins-c8d0bd8
-dms-shell-2.1.2+date=2026-11-08_43255a4
-dms-shell-2.1.2+date=2026-11-08_43255a4-go-modules
-dms-shell-2.1.2+date=2026-11-08_43255a4_fish-completions
+dms-shell-2.2.1+date=2026-12-18_52f8e6d
+dms-shell-2.2.1+date=2026-12-18_52f8e6d-go-modules
+dms-shell-2.2.1+date=2026-12-18_52f8e6d_fish-completions
 dms-wallpaperengine-6b721d8
 dns-root-data-2025-04-14
 dnsmasq-2.93
@@ -2376,6 +2376,7 @@ durian-swt.os-4.2.2.jar
 durian-swt.os-4.2.2.module
 durian-swt.os-4.2.2.pom
 dux-qt-base-0.4.80
+dux-qt-runtime-0.4.88
 dyn-clone-1.0.20
 e2fsprogs-1.47.4
 e2fsprogs-1.47.4_fish-completions
@@ -6863,8 +6864,6 @@ quickcheck-instances-0.3.33
 quickcheck-instances-0.3.33-r1.cabal
 quickcheck-io-0.2.0
 quickcheck-unicode-1.0.1.0
-quickshell-0.3.2
-quickshell-0.3.2_fish-completions
 quirc-1.2
 quote-1.0.36
 quote-1.0.37
