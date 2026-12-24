@@ -80,6 +80,7 @@ aeson-pretty-0.8.11
 age-1.4.0
 age-1.4.0-go-modules
 age-1.4.0_fish-completions
+ahash-0.7.8
 aho-corasick-1.1.4
 aho-corasick-1.1.5
 akkoma.md
@@ -103,6 +104,7 @@ ansi-terminal-types-1.1.3
 ansi-wl-pprint-1.1.1
 anstream-0.6.21
 anstream-1.0.0
+anstyle-1.0.10
 anstyle-1.0.13
 anstyle-1.0.14
 anstyle-parse-0.2.7
@@ -114,6 +116,7 @@ anubis.md
 anyhow-1.0.100
 anyhow-1.0.101
 anyhow-1.0.102
+anyhow-1.0.93
 anyhow-1.0.98
 apache-orc-2.3.1
 appar-0.1.8
@@ -159,6 +162,7 @@ attoparsec-aeson-2.2.2.0
 attoparsec-aeson-2.2.2.0-r1.cabal
 attr-2.6.0
 attr-2.6.0_fish-completions
+atvik-gitea-host
 audiofile-0.3.6
 audit-4.2.1
 auditable-cargo-1.99.1
@@ -166,6 +170,7 @@ auditable-cargo-bootstrap-1.99.1
 auto-patchelf-0-unstable-2024-08-14
 auto-patchelf-hook
 auto-update-0.2.7
+autocfg-1.4.0
 autocfg-1.5.0
 autocfg-1.5.1
 autoconf-2.69
@@ -282,6 +287,7 @@ bison-get-version-3.8.2
 bitflags-1.3.2
 bitflags-2.10.0
 bitflags-2.13.1
+bitflags-2.6.0
 bitflags-2.9.1
 bitvec-1.1.6.0
 bitwarden-cli-2026.11.1
@@ -412,6 +418,7 @@ cbor2-6.1.4-vendor
 cbor2-6.1.4-vendor-staging
 cborg-0.2.10.0
 cborg-0.2.10.0-r3.cabal
+cc-1.2.1
 cc-1.2.46
 cc-1.2.50
 cc-1.4.4
@@ -422,6 +429,7 @@ cd96fc55dc243f6c6f4cb63ad117cad6cd48dceb
 cdparanoia-iii-10.2
 cereal-0.5.8.3
 certspotter.md
+cfg-if-1.0.0
 cfg-if-1.0.1
 cfg-if-1.0.4
 cfg_aliases-0.2.1
@@ -454,11 +462,14 @@ clang-src-23.1.5
 clang-tools-23.1.5
 clang-wrapper-21.1.8
 clang-wrapper-23.1.5
+clap-4.5.21
 clap-4.5.58
 clap-4.6.7
+clap_builder-4.5.21
 clap_builder-4.5.58
 clap_builder-4.6.7
 clap_derive-4.6.7
+clap_lex-0.7.3
 clap_lex-1.0.0
 clap_lex-1.1.0
 claude-code-2.1.337
@@ -572,6 +583,7 @@ crypton-x509-validation-1.9.1
 crypton-x509-validation-1.9.1-r1.cabal
 cryptsetup-2.8.8
 ctestCheckHook
+ctor-0.2.9
 ctrlc-3.5.2
 cups-2.4.20
 curl-0.4.49
@@ -642,6 +654,7 @@ dkjson-2.11-1.rockspec
 dkjson-luarocks-config.lua
 dlist-1.0
 dlist-1.0-r2.cabal
+dlv-list-0.3.0
 dlv-list-0.5.2
 dns-root-data-2025-04-14
 dnsmasq.md
@@ -694,6 +707,7 @@ dummy.crt
 dump1090-fa.md
 e2fsprogs-1.47.4
 e2fsprogs-1.47.4_fish-completions
+earlyoom-1.9.0
 easy-file-0.2.5
 ecg.dat
 ech-config-0.0.1
@@ -730,6 +744,7 @@ equivalent-1.0.2
 erf-2.0.0.0
 errno-0.3.13
 errno-0.3.14
+errno-0.3.9
 esbuild-0.27.2
 esbuild-0.27.2-go-modules
 esbuild-0.28.2
@@ -774,7 +789,9 @@ falco.md
 fallback-path
 fast-float-8.4.0
 fast-logger-3.2.7
+fasteval-0.2.4
 fastrand-1.9.0
+fastrand-2.2.0
 fastrand-2.3.0
 fastrand-2.5.0
 fc-cache
@@ -864,6 +881,7 @@ freepats-20060219
 freetype-2.14.3
 fribidi-1.0.18
 fs_at-0.2.1
+fs_extra-1.3.0
 fstrm-0.6.1
 full-border.yazi-0-unstable-2026-10-23
 furo-web-2025.12.19
@@ -925,6 +943,7 @@ getconf-glibc-2.44-57_fish-completions
 getent-glibc-2.44-57
 getent-glibc-2.44-57_fish-completions
 getopt-1.1.6
+getrandom-0.2.15
 getrandom-0.2.16
 getrandom-0.2.17
 getrandom-0.3.3
@@ -1098,6 +1117,7 @@ happy-lib-2.1.7
 harfbuzz-14.5.1
 harfbuzz-icu-14.5.1
 hashable-1.5.1.0
+hashbrown-0.12.3
 hashbrown-0.14.5
 hashbrown-0.17.1
 haskell-lexer-1.2.1
@@ -1401,6 +1421,7 @@ libbluray-1.4.1
 libbpf-1.8.0
 libbs2b-3.1.0
 libbsd-0.12.2
+libc-0.2.166
 libc-0.2.171
 libc-0.2.177
 libc-0.2.178
@@ -1496,6 +1517,7 @@ libnsl-2.0.1
 libogg-1.3.6
 libopenmpt-0.8.10
 libopus-1.6.1
+liboverdrop-0.1.0
 libpaper-2.2.8
 libpcap-1.10.7
 libpciaccess-0.19
@@ -1635,6 +1657,7 @@ linux-pam-1.7.2
 linux-pam-1.7.2_fish-completions
 linux-raw-sys-0.11.0
 linux-raw-sys-0.12.1
+linux-raw-sys-0.4.14
 litecli-1.17.1
 litemap-0.8.1
 livebook.md
@@ -1673,6 +1696,7 @@ locale-glibc-2.44-57
 localhost-hosts
 lodepng-3.12.1
 log-0.4.21
+log-0.4.22
 log-0.4.27
 log-0.4.29
 log-0.4.34
@@ -1778,6 +1802,7 @@ meilisearch.md
 memchr-2.7.6
 memchr-2.8.0
 memchr-2.8.3
+memoffset-0.6.5
 memoffset-0.9.1
 mercurial-7.2.2
 mercurial-7.2.2-vendor
@@ -1911,6 +1936,7 @@ nghttp2-1.70.0
 nghttp3-1.19.0
 ngtcp2-1.26.0
 ninja-1.13.2
+nix-0.23.2
 nix-0.29.0
 nix-0.31.1
 nix-0.31.3
@@ -2065,6 +2091,7 @@ old-locale-1.0.0.7
 old-locale-1.0.0.7-r2.cabal
 old-time-1.1.1.0
 once_cell-1.19.0
+once_cell-1.20.2
 once_cell-1.21.3
 once_cell-1.21.4
 once_cell_polyfill-1.70.2
@@ -2105,6 +2132,7 @@ opusfile-0.12
 orc-0.4.44
 ordered-containers-0.2.4
 ordered-containers-0.2.4-r1.cabal
+ordered-multimap-0.4.3
 ordered-multimap-0.7.3
 orjson-3.13.0-vendor
 orjson-3.13.0-vendor-staging
@@ -2385,6 +2413,7 @@ proc-macro2-1.0.103
 proc-macro2-1.0.106
 proc-macro2-1.0.107
 proc-macro2-1.0.86
+proc-macro2-1.0.92
 procps-4.0.7
 procps-4.0.7-binlore
 procps-4.0.7-lore-override
@@ -3031,6 +3060,7 @@ quickcheck-instances-0.3.33-r1.cabal
 quickcheck-io-0.2.0
 quickcheck-unicode-1.0.1.0
 quote-1.0.36
+quote-1.0.37
 quote-1.0.42
 quote-1.0.44
 quote-1.0.45
@@ -3169,6 +3199,7 @@ rust-bindgen-unwrapped-0.72.1-vendor-staging
 rust-cbindgen-0.29.4
 rust-cbindgen-0.29.4-vendor
 rust-cbindgen-0.29.4-vendor-staging
+rust-ini-0.18.0
 rust-ini-0.21.3
 rust-lib-src
 rust-src
@@ -3180,6 +3211,7 @@ rustc-bootstrap-wrapper-1.99.1
 rustc-wrapper-1.99.1
 rustfmt-1.99.1
 rustfmt-nightly-1.99.1
+rustix-0.38.41
 rustix-1.1.2
 rustix-1.1.3
 rustix-1.1.4
@@ -3407,6 +3439,7 @@ syn-2.0.115
 syn-2.0.117
 syn-2.0.119
 syn-2.0.68
+syn-2.0.89
 syn-3.0.4
 synapse.md
 synstructure-0.13.2
@@ -3469,6 +3502,7 @@ tdarr.md
 tdb-1.4.15
 tea-0.16.0
 tea-0.16.0-go-modules
+tempfile-3.14.0
 tempfile-3.20.0
 tempfile-3.23.0
 tempfile-3.27.0
@@ -3633,6 +3667,7 @@ unicode-collation-0.1.3.7
 unicode-data-0.8.0
 unicode-data-0.8.0-r1.cabal
 unicode-ident-1.0.12
+unicode-ident-1.0.14
 unicode-ident-1.0.22
 unicode-ident-1.0.23
 unicode-ident-1.0.24
@@ -3772,6 +3807,7 @@ waker-fn-1.2.0
 walkdir-2.5.0
 wanderer.md
 warp-3.4.15
+wasi-0.11.0+wasi-snapshot-preview1
 wasi-0.11.1+wasi-snapshot-preview1
 wasi-0.14.2+wasi-0.2.4
 wasip2-1.0.1+wasi-0.2.4
@@ -3973,6 +4009,7 @@ zopfli-1.0.3-src
 zoxide-0.11.0
 zoxide-0.11.0-vendor
 zoxide-0.11.0-vendor-staging
+zram-generator-1.2.1
 zsh-5.9.2
 zsh_autocomplete
 zstd-1.5.7

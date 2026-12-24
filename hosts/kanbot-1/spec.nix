@@ -17,7 +17,8 @@
     ../../modules/docker-credentials.nix # ...and pull/push the private registries
     ../../modules/forge-cli.nix # ...and drive Gitea/Forgejo PRs + threads with gea/fjo
     ../../modules/rust-build-cache.nix # sccache + daily target-dir sweep — agent worktrees are the worst offenders
-    ../../modules/oomd.nix # a runaway session build gets its scope killed instead of wedging the box
+    ../../modules/earlyoom.nix # a runaway build gets its biggest process killed instead of wedging the box (+ small zram)
+    ../../modules/oomd.nix # last resort behind earlyoom: kills a whole scope, session included
     # kanbot's evidence_root (config.toml) is on /mnt/main_smb — without the mount, sessions write
     # evidence into an empty local dir that nothing else ever sees.
     ../../modules/smb-mounts.nix
