@@ -12,7 +12,7 @@ chaotic = "ea6ec36230d01c5d8021eac4674725934b6b3a3f"
 cleanroom = "3649b3acfe851599b84123179bb6a1bf5f4b6a54"
 
 # renovate: datasource=git-refs depName=dank-greeter packageName=https://github.com/AvengeMedia/dank-greeter branch=master
-dank-greeter = "a0ca5b3aba2097e3fc3d6b9f5882421cded7eb33"
+dank-greeter = "ce1cd4a3574a953670a843cc2be93e3466b01700"
 
 # renovate: datasource=git-refs depName=dms packageName=https://github.com/AvengeMedia/DankMaterialShell branch=stable
 dms = "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8"
