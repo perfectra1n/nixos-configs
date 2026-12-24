@@ -9,6 +9,13 @@
       "type": "remote",
       "url": "https://api.anthropic.com/v1/design/mcp"
     },
+    "djinn": {
+      "headers": {
+        "Authorization": "Bearer {env:DJINN_MCP_BEARER}"
+      },
+      "type": "remote",
+      "url": "https://{env:DJINN_MCP_HOST}/api/mcp"
+    },
     "kanbot": {
       "headers": {
         "Authorization": "Bearer {env:KANBOT_MCP_BEARER}"

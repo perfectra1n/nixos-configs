@@ -61,6 +61,13 @@
         "Authorization": "Bearer ${MIDI_MCP_BEARER}"
       }
     },
+    "djinn": {
+      "type": "http",
+      "url": "https://${DJINN_MCP_HOST}/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DJINN_MCP_BEARER}"
+      }
+    },
     "zoho-jon": {
       "type": "http",
       "url": "${ZOHO_JON_MCP_URL}"

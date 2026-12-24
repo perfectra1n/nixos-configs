@@ -125,6 +125,12 @@ FISHENV_MANIFEST = [
     # The URL is vault-backed because its hostname is a private domain (public repo).
     ("MIDI_MCP_URL",                 "Midi MCP",             "field", "mcp_url"),
     ("MIDI_MCP_BEARER",              "Midi MCP",             "field", "mcp_bearer"),
+    # djinn's own MCP server (POST /api/mcp). No "Djinn MCP" item: the one "Djinn" item already holds
+    # the site URL (also feeding djinn/server_host above) and one personal API token per client, so
+    # this takes the bare host and mcp.json spells out the path, which isn't secret. The token acts
+    # as its owner (Ask runs agent turns), and is revocable on its own in Djinn's Settings.
+    ("DJINN_MCP_HOST",               "Djinn",                "host",  ""),
+    ("DJINN_MCP_BEARER",             "Djinn",                "field", "claude-mcp"),
     # Zoho MCP (mcp.zoho.com, one progressive "Zoho Mail" server per account). The API key lives IN
     # the URL path (/mcp/<key>/message), so the whole URL is the secret — URL-only like konflate. The
     # key alone can't touch the mailbox: auth is "Authorize on Demand", i.e. Claude Code runs Zoho

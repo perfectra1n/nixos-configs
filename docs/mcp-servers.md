@@ -100,7 +100,7 @@ Two load-bearing details:
   as literal text in `mcp.json`. Keep the repo copy of `mcp.json` `${VAR}`-only — a pasted token
   there would be committed in plaintext.
 
-### Four block shapes
+### Five block shapes
 
 Most servers need only a bearer (one `mcp_url` + one `mcp_bearer`). A few need extra headers —
 the Trilium servers add `X-Trilium-Url` / `X-Trilium-Token`, which is just more `${VAR}`s in the
@@ -122,6 +122,14 @@ block backed by more manifest rows and more Bitwarden fields. Same pattern, more
   "type": "http",
   "url": "${LINKEDIN_MCP_URL}",
   "headers": { "X-API-Key": "${LINKEDIN_MCP_API_KEY}" }
+}
+
+// bare host + literal path (djinn). Its Bitwarden item predates the MCP server and holds the site
+// URL, not an mcp_url field — so the manifest row is kind "host" and the path is spelled out here.
+"djinn": {
+  "type": "http",
+  "url": "https://${DJINN_MCP_HOST}/api/mcp",
+  "headers": { "Authorization": "Bearer ${DJINN_MCP_BEARER}" }
 }
 
 // no header, but the URL itself is private — still a ${VAR} (konflate)
