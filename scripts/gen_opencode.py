@@ -28,11 +28,32 @@ import json
 import os
 import re
 import sys
+import tempfile
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# What identifies a checkout of this repo: the first input the generator needs.
+MARKER = "dotfiles/dot_config/claude/mcp.json"
+
+
+def find_repo(script, cwd):
+    """The checkout to read and write, or None. `nix run` executes a copy in the read-only
+    store, where the script's own location says nothing, so fall back to the caller's cwd."""
+    for start in (os.path.dirname(os.path.abspath(script)), os.path.abspath(cwd)):
+        while True:
+            if os.path.exists(os.path.join(start, MARKER)):
+                return start
+            parent = os.path.dirname(start)
+            if parent == start:
+                break
+            start = parent
+    return None
+
+
+# "" rather than an exit when there is none: --self-test runs in a sandbox without a checkout.
+# main() refuses before any path below is used.
+REPO = find_repo(__file__, os.getcwd()) or ""
 HOME = os.path.expanduser("~")
 
-CLAUDE_MCP = os.path.join(REPO, "dotfiles/dot_config/claude/mcp.json")
+CLAUDE_MCP = os.path.join(REPO, MARKER)
 # A chezmoi .tmpl, but every template action sits INSIDE a JSON string (the Atvik marketplace
 # host, sops-rendered), so the source still parses as plain JSON here.
 CLAUDE_SETTINGS = os.path.join(REPO, "dotfiles/dot_claude/settings.json.tmpl")
@@ -366,8 +387,23 @@ def write(files, check):
 
 
 def self_test():
-    """Pure-function tests for the translations. No filesystem, no plugin state -- so this
-    runs identically in the Nix build sandbox, where $HOME holds no Claude install."""
+    """Tests for the translations and the checkout lookup. No plugin state, and no files beyond
+    a throwaway temp dir -- so this runs identically in the Nix build sandbox, where $HOME
+    holds no Claude install."""
+    # Regression: packaged by Nix the script lives in /nix/store, so "the repo is my parent
+    # dir" made `nix run .#gen-opencode` look for the dotfiles inside the store and crash.
+    with tempfile.TemporaryDirectory() as tmp:
+        repo, store = os.path.join(tmp, "repo"), os.path.join(tmp, "store/bin/gen-opencode")
+        sub = os.path.join(repo, "docs/deep")
+        os.makedirs(sub)
+        os.makedirs(os.path.join(repo, os.path.dirname(MARKER)))
+        open(os.path.join(repo, MARKER), "w").close()
+        assert find_repo(store, repo) == repo
+        assert find_repo(store, sub) == repo           # from a subdirectory, like git
+        # A script run from its own checkout uses THAT one, wherever it is called from.
+        assert find_repo(os.path.join(repo, "scripts/gen_opencode.py"), tmp) == repo
+        assert find_repo(store, tmp) is None
+
     # ${VAR} -> {env:VAR}, including nested containers and Claude's ${VAR:-default} form,
     # whose default is intentionally discarded (see VAR_RE).
     assert interpolate("${A}") == "{env:A}"
@@ -420,6 +456,11 @@ def main():
 
     if args.self_test:
         return self_test()
+
+    if not REPO:
+        sys.stderr.write("no nixos-configs checkout at or above %s -- run this from inside one\n"
+                         % os.getcwd())
+        return 2
 
     if not os.path.exists(INSTALLED):
         sys.stderr.write("no Claude plugin state at %s -- nothing to do\n" % INSTALLED)
