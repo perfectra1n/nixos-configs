@@ -190,10 +190,10 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-gj3rhuINefCNAAsmbmPkv/x3LugDZM5AW61WWbys+xg=",
+            "sha256": "sha256-YJ3jTQSE34bt1wx1tnGOXecmDxHKe1XNaLxinY/M2No=",
             "type": "url",
-            "url": "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-amd64"
+            "url": "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64"
         },
-        "version": "1.14.7"
+        "version": "1.15.0"
     }
 }

@@ -108,10 +108,10 @@
   };
   talosctl = {
     pname = "talosctl";
-    version = "1.14.7";
+    version = "1.15.0";
     src = fetchurl {
-      url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-amd64";
-      sha256 = "sha256-gj3rhuINefCNAAsmbmPkv/x3LugDZM5AW61WWbys+xg=";
+      url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64";
+      sha256 = "sha256-YJ3jTQSE34bt1wx1tnGOXecmDxHKe1XNaLxinY/M2No=";
     };
   };
 }
