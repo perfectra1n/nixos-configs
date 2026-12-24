@@ -2265,8 +2265,8 @@ dlpack-src
 dlv-list-0.3.0
 dlv-list-0.5.2
 dmenu-5.4
-dms-greeter-2.1.0
-dms-greeter-2.1.0-go-modules
+dms-greeter-2.2.0
+dms-greeter-2.2.0-go-modules
 dms-greeter-session
 dms-idle-inhibit-watchdog
 dms-plugin-hyprlandSubmapIndicator-1.1.0
@@ -2369,7 +2369,7 @@ durian-io-1.2.0.pom
 durian-swt.os-4.2.2.jar
 durian-swt.os-4.2.2.module
 durian-swt.os-4.2.2.pom
-dux-qt-base-0.4.80
+dux-qt-runtime-0.4.89
 dyn-clone-1.0.20
 e2fsprogs-1.47.4
 e2fsprogs-1.47.4_fish-completions
