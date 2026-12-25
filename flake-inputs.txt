@@ -30,7 +30,7 @@ hyprswitch = "959f3320d09dba48300b4b81309acaadf5b1c317"
 network-indicator = "d197967a2cda718ff7a883083b486b20dcc562c4"
 
 # renovate: datasource=git-refs depName=nixpkgs packageName=https://github.com/NixOS/nixpkgs branch=nixos-unstable
-nixpkgs = "a349d4b3ce421fa2a68b233bf13609665ebf0884"
+nixpkgs = "cdaea047fcab9e534ffff5011e32872ec500665d"
 
 # renovate: datasource=git-refs depName=sops-nix packageName=https://github.com/Mic92/sops-nix branch=master
 sops-nix = "c60841d57ffe90c58b845298e873b63cca15afdd"
