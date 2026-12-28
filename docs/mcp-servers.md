@@ -124,7 +124,7 @@ block backed by more manifest rows and more Bitwarden fields. Same pattern, more
   "headers": { "X-API-Key": "${LINKEDIN_MCP_API_KEY}" }
 }
 
-// bare host + literal path (djinn). Its Bitwarden item predates the MCP server and holds the site
+// bare host + literal path (djinn, zettel-jon-claude). Its Bitwarden item predates the MCP server and holds the site
 // URL, not an mcp_url field — so the manifest row is kind "host" and the path is spelled out here.
 "djinn": {
   "type": "http",
@@ -165,6 +165,10 @@ tracked files together.
 |-------|------|-------|
 | `mcp_url` | text | the full endpoint, e.g. `https://memini.example.internal/mcp` |
 | `mcp_bearer` | hidden | the bearer token |
+
+If the item already exists under a name that is itself a private hostname (or isn't unique), don't
+rename or duplicate it: put its Bitwarden **UUID** in the manifest row instead of the name, as the
+`ZETTEL_MCP_*` rows do.
 
 `bw sync` after creating it (the CLI caches; a fresh item is invisible until you sync).
 

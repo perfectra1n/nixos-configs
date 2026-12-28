@@ -34,6 +34,8 @@ import tempfile
 from pathlib import Path
 
 # == MANIFESTS ==  (dest_key, bw_item, kind, selector)
+#   bw_item is the item's exact name — or its Bitwarden UUID, for an item whose NAME is itself a
+#   private hostname (this repo is public) or isn't unique in the vault.
 #   kind=field      -> value is the named custom field `selector` on the item, taken VERBATIM
 #   kind=host       -> value is the item's Website field (else first login URI), stripped to a bare
 #                      host so it slots into https://user:TOKEN@HOST (selector ignored)
@@ -131,6 +133,12 @@ FISHENV_MANIFEST = [
     # as its owner (Ask runs agent turns), and is revocable on its own in Djinn's Settings.
     ("DJINN_MCP_HOST",               "Djinn",                "host",  ""),
     ("DJINN_MCP_BEARER",             "Djinn",                "field", "claude-mcp"),
+    # Zettel's own MCP server (POST /api/mcp). Same shape as djinn: the item holds the site URL and
+    # one personal access token per client, so host + token here and the path in mcp.json. By UUID
+    # because the item is NAMED after its private hostname, and a second item shares that name.
+    # The token can write, share and delete across the whole workspace.
+    ("ZETTEL_MCP_HOST",              "67d4daa6-13f0-40af-8eef-0697188cf9ff", "host",  ""),
+    ("ZETTEL_MCP_BEARER",            "67d4daa6-13f0-40af-8eef-0697188cf9ff", "field", "jon-claude"),
     # Zoho MCP (mcp.zoho.com, one progressive "Zoho Mail" server per account). The API key lives IN
     # the URL path (/mcp/<key>/message), so the whole URL is the secret — URL-only like konflate. The
     # key alone can't touch the mailbox: auth is "Authorize on Demand", i.e. Claude Code runs Zoho
@@ -201,6 +209,7 @@ def out(args, *, env=None, stdin=None) -> str:
 
 # == Bitwarden ==
 _ITEM_CACHE: dict[str, dict] = {}
+_UUID = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 
 
 def bw_unlock() -> str:
@@ -228,8 +237,12 @@ def bw_lock() -> None:
 
 def bwitem(name: str, session: str) -> dict:
     """Resolve to the ONE item whose name matches EXACTLY (case-insensitive); cache it.
-    `bw get item` fuzzy-matches name+URIs+notes, so we list+filter to avoid false hits."""
+    `bw get item` fuzzy-matches name+URIs+notes, so we list+filter to avoid false hits.
+    A UUID is the exception: `bw get item` resolves one exactly, so it goes straight there."""
     if name in _ITEM_CACHE:
+        return _ITEM_CACHE[name]
+    if _UUID.fullmatch(name):
+        _ITEM_CACHE[name] = json.loads(out(["bw", "get", "item", name], env={"BW_SESSION": session}))
         return _ITEM_CACHE[name]
     items = json.loads(out(["bw", "list", "items", "--search", name], env={"BW_SESSION": session}))
     exact = [it for it in items if (it.get("name") or "").lower() == name.lower()]
@@ -632,6 +645,9 @@ def cmd_selftest():
     assert quote_fish("a'b\\c") == "'a\\'b\\\\c'", quote_fish("a'b\\c")
     # url/token values (the real shape) pass through untouched inside quotes
     assert quote_fish("https://h/x") == "'https://h/x'"
+    # a UUID bw_item takes the by-id path; ordinary names (even hyphenated ones) must not
+    assert _UUID.fullmatch("67d4daa6-13f0-40af-8eef-0697188cf9ff")
+    assert not _UUID.fullmatch("Main Gitea") and not _UUID.fullmatch("jon-claude")
     # mcpbase kind: strip a trailing /mcp (the plugin re-appends it); origin-only is untouched
     assert strip_mcp("https://memini.h/mcp") == "https://memini.h"
     assert strip_mcp("https://memini.h/mcp/") == "https://memini.h"

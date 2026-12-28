@@ -68,6 +68,13 @@
         "Authorization": "Bearer ${DJINN_MCP_BEARER}"
       }
     },
+    "zettel-jon-claude": {
+      "type": "http",
+      "url": "https://${ZETTEL_MCP_HOST}/api/mcp?tools=all",
+      "headers": {
+        "Authorization": "Bearer ${ZETTEL_MCP_BEARER}"
+      }
+    },
     "zoho-jon": {
       "type": "http",
       "url": "${ZOHO_JON_MCP_URL}"

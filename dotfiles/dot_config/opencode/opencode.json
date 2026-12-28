@@ -91,6 +91,13 @@
       "type": "remote",
       "url": "{env:TRILIUM_PERSONAL_MCP_URL}"
     },
+    "zettel-jon-claude": {
+      "headers": {
+        "Authorization": "Bearer {env:ZETTEL_MCP_BEARER}"
+      },
+      "type": "remote",
+      "url": "https://{env:ZETTEL_MCP_HOST}/api/mcp?tools=all"
+    },
     "zoho-homenetwork": {
       "type": "remote",
       "url": "{env:ZOHO_HOMENETWORK_MCP_URL}"
