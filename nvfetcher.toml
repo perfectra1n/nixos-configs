@@ -125,3 +125,13 @@ fetch.url = "https://github.com/jdx/mise/releases/download/v$ver/mise-v$ver-linu
 # renovate: datasource=custom.fluxer-desktop depName=fluxer extractVersion=^(?<version>.+)$
 src.manual = "2026.1213.22759"
 fetch.url = "https://github.com/fluxerapp/fluxer/releases/download/fluxer-desktop-stable%40$ver/Fluxer-$ver-linux-x64.tar.gz"
+
+# zettel — zettelorg/zettel: desktop client for the self-hosted Zettel notes server. Not in nixpkgs.
+# modules/zettel.nix builds the app from this source, NOT from the release's .deb/AppImage: upstream
+# attaches those only when the Linux, Windows AND macOS jobs all pass, so a release can exist without
+# them (0.2.0 did: its macOS job never got a runner) and a Renovate bump would then fail to fetch.
+# Tags have no "v" prefix.
+[zettel]
+# renovate: datasource=github-releases depName=zettelorg/zettel extractVersion=^(?<version>.+)$
+src.manual = "0.2.0"
+fetch.github = "zettelorg/zettel"

@@ -8557,6 +8557,8 @@ zerovec-0.11.5
 zerovec-0.11.6
 zerovec-derive-0.11.2
 zerovec-derive-0.11.3
+zettel-desktop-0.2.0
+zettel-desktop-0.2.0_fish-completions
 zig-0.17.1
 zimg-3.0.6
 zint-2.16.0

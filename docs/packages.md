@@ -146,6 +146,15 @@ truth — this is a hand-maintained summary. "Hosts" uses: **D**=desktop, **L**=
 - Captures via the **XDG Screenshot portal** (never raw X11), so on Hyprland it inherits the
   grim wrapper from `modules/hyprland.nix`.
 
+## Zettel — `modules/zettel.nix` (graphical: D L)
+
+- `zettel-desktop`: client for a self-hosted Zettel notes server (Electron, MIT).
+- Built from the tagged source (nvfetcher-pinned, Renovate-bumped) on nixpkgs' `electron_45`, not
+  from the release's `.deb`/AppImage, which a release can lack. No npm hashes to maintain: the app
+  has no runtime npm dependencies. See the module header.
+- `zettel-desktop --capture` opens quick capture. Bind that in Hyprland if the app's own
+  Alt+Shift+N isn't granted under Wayland.
+
 ## Camera + microphone effects — `modules/cleanroom.nix` (graphical: D L)
 
 - **Cleanroom** (`cleanroomd`, `cleanroom-ctl`, GUI + tray) — our own webcam/mic effects

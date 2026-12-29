@@ -195,5 +195,26 @@
             "url": "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-amd64"
         },
         "version": "1.14.7"
+    },
+    "zettel": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "zettel",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "zettelorg",
+            "repo": "zettel",
+            "rev": "0.2.0",
+            "sha256": "sha256-oMnFRwT8SHnC+hYhEgvQ3WmnzF7p1lOMaOA+pbmzjc4=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "0.2.0"
     }
 }

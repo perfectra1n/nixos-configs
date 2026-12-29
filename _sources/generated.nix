@@ -114,4 +114,15 @@
       sha256 = "sha256-gj3rhuINefCNAAsmbmPkv/x3LugDZM5AW61WWbys+xg=";
     };
   };
+  zettel = {
+    pname = "zettel";
+    version = "0.2.0";
+    src = fetchFromGitHub {
+      owner = "zettelorg";
+      repo = "zettel";
+      rev = "0.2.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-oMnFRwT8SHnC+hYhEgvQ3WmnzF7p1lOMaOA+pbmzjc4=";
+    };
+  };
 }

@@ -16,6 +16,7 @@ Which modules each host opts into (defined in `flake.nix`'s `mkHost` calls). `co
 | `modules/pentest.nix` | ✅ | ✅ | — | — |
 | `modules/ios-tools.nix` | ✅ | ✅ | — | — |
 | `modules/desktop-apps.nix` | ✅ | ✅ | — | — |
+| `modules/zettel.nix` | ✅ | ✅ | — | — |
 | `modules/cleanroom.nix` | ✅ | ✅ | — | — |
 | `modules/peripherals.nix` | ✅ | ✅ | — | — |
 | `modules/printing.nix` | ✅ | ✅ | — | — |
