@@ -86,6 +86,27 @@
             done
           '';
         };
+
+        # Trilium's pnpm-workspace.yaml has two overrides like `"@parcel/watcher:optional": "-"`.
+        # That selector needs pnpm 12.17, but its flake builds with nixpkgs' pnpm_11, which stops at
+        # ERR_PNPM_INVALID_SELECTOR. They only keep optional packages OUT of the lockfile, and this
+        # is a --frozen-lockfile install of one that already lacks them, so dropping them installs
+        # the same tree. Both files have to change, or pnpm reports that the lockfile is outdated.
+        # Drop this (and its call below) once upstream's flake builds with a pnpm that knows them.
+        dropOptionalSelectors = pkg: pkg.overrideAttrs (old: {
+          nativeBuildInputs = old.nativeBuildInputs ++ [ final.jq ];
+          # There's no hook between "copy the lockfile" and "install", hence the splice.
+          configurePhase =
+            let install = "pnpm install "; in
+            assert lib.assertMsg (lib.hasInfix install old.configurePhase)
+              "chromium-cm-fix.nix: pnpm2nix's configurePhase changed, revisit dropOptionalSelectors";
+            lib.replaceStrings [ install ] [ ''
+              sed -i '/:optional": "-"$/d' pnpm-workspace.yaml
+              jq '.overrides |= with_entries(select(.key | endswith(":optional") | not))' \
+                pnpm-lock.yaml > pnpm-lock.new
+              mv pnpm-lock.new pnpm-lock.yaml
+              pnpm install '' ] old.configurePhase;
+        });
       in
       {
         google-chrome   = addCmFlag prev.google-chrome   [ "google-chrome-stable" ];
@@ -96,7 +117,8 @@
         # would depend on which ran first (wrap-then-replace silently drops the flag), and an
         # invisible ordering constraint between two modules is worse than one honest line here.
         trilium-desktop = setWmClass "electron" (addCmFlag
-          inputs.trilium.packages.${prev.stdenv.hostPlatform.system}.desktop [ "trilium" ]);
+          (dropOptionalSelectors inputs.trilium.packages.${prev.stdenv.hostPlatform.system}.desktop)
+          [ "trilium" ]);
         slack           = addCmFlag prev.slack           [ "slack" ];
         bitwarden-desktop = addCmFlag prev.bitwarden-desktop [ "bitwarden" ];
       })
