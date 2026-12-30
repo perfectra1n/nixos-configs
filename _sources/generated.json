@@ -210,11 +210,11 @@
             "name": null,
             "owner": "zettelorg",
             "repo": "zettel",
-            "rev": "0.2.0",
-            "sha256": "sha256-oMnFRwT8SHnC+hYhEgvQ3WmnzF7p1lOMaOA+pbmzjc4=",
+            "rev": "0.2.2",
+            "sha256": "sha256-LLzAcqgLTbIbNCg/Ux3R1enPMion72ESkiWtjWyY7q8=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "0.2.0"
+        "version": "0.2.2"
     }
 }

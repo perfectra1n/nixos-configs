@@ -116,13 +116,13 @@
   };
   zettel = {
     pname = "zettel";
-    version = "0.2.0";
+    version = "0.2.2";
     src = fetchFromGitHub {
       owner = "zettelorg";
       repo = "zettel";
-      rev = "0.2.0";
+      rev = "0.2.2";
       fetchSubmodules = false;
-      sha256 = "sha256-oMnFRwT8SHnC+hYhEgvQ3WmnzF7p1lOMaOA+pbmzjc4=";
+      sha256 = "sha256-LLzAcqgLTbIbNCg/Ux3R1enPMion72ESkiWtjWyY7q8=";
     };
   };
 }

@@ -133,5 +133,5 @@ fetch.url = "https://github.com/fluxerapp/fluxer/releases/download/fluxer-deskto
 # Tags have no "v" prefix.
 [zettel]
 # renovate: datasource=github-releases depName=zettelorg/zettel extractVersion=^(?<version>.+)$
-src.manual = "0.2.0"
+src.manual = "0.2.2"
 fetch.github = "zettelorg/zettel"
