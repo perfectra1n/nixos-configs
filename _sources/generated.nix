@@ -41,10 +41,10 @@
   };
   kubectl = {
     pname = "kubectl";
-    version = "1.37.3";
+    version = "1.38.0";
     src = fetchurl {
-      url = "https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl";
-      sha256 = "sha256-mhtVryeVsl3SiNvvYjh9ubVTAIerkY0oxq0Gfy48sHw=";
+      url = "https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl";
+      sha256 = "sha256-GSYWnnzGtNtBFX6lRPtSPvK/YQYC0mhYOeVij+qcbN0=";
     };
   };
   libratbag = {
